@@ -14,12 +14,6 @@ import { nitzanProfile, nitzanNav } from "@/data/nitzan-projects";
 function NitzanNav() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const hasAnimated = useRef(false);
-  const isFirstLoad = !hasAnimated.current;
-
-  useEffect(() => {
-    hasAnimated.current = true;
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -46,7 +40,7 @@ function NitzanNav() {
     >
       <div className="flex items-center justify-between px-6 pt-10 pb-5 md:px-10 lg:px-16">
         <motion.div
-          initial={isFirstLoad ? { opacity: 0, y: -10 } : false}
+          initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
         >
@@ -81,7 +75,7 @@ function NitzanNav() {
             return (
               <motion.li
                 key={link.href}
-                initial={isFirstLoad ? { opacity: 0, x: 12 } : false}
+                initial={{ opacity: 0, x: 12 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{
                   duration: 0.4,

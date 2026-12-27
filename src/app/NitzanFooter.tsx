@@ -29,7 +29,7 @@ export default function NitzanFooter({
             </p>
             <a
               href={`mailto:${nitzanProfile.email}`}
-              className="text-brand-text text-2xl font-light tracking-tight underline underline-offset-4 decoration-brand-border hover:decoration-brand-text transition-colors duration-300 md:text-3xl"
+              className="text-brand-text text-[clamp(1.125rem,6.35vw,1.5rem)] font-light tracking-tight underline underline-offset-4 decoration-brand-border hover:decoration-brand-text transition-colors duration-300 md:text-3xl"
             >
               {nitzanProfile.email}
             </a>

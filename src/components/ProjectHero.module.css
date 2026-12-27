@@ -1,0 +1,59 @@
+.header {
+  /* 2.68:1 gallery crop. Reserve 86% of the field so the title sits at
+     43% and the first project media starts inside the solid white tail. */
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  height: clamp(280px, 32.09vw, 620px);
+  max-height: max(280px, 57svh);
+  background: white;
+}
+
+.motion {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(100% / 0.86);
+  background-image: var(--wide), linear-gradient(var(--tint), white 73%);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  touch-action: pan-y pinch-zoom;
+}
+
+.motion canvas {
+  animation: reveal 380ms ease-out both;
+}
+
+@keyframes reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.heading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.2vw, 16px);
+  padding-inline: 5vw;
+  pointer-events: none;
+  user-select: none;
+}
+
+.heading h1 {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", var(--font-inter), system-ui, sans-serif;
+  font-size: clamp(1.75rem, 5vw, 4.5rem);
+  font-weight: 350;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  text-align: center;
+  text-wrap: balance;
+  color: #171717;
+}
+
+@media (max-width: 767px) {
+  .motion { background-image: var(--small), linear-gradient(var(--tint), white 73%); }
+  .heading h1 { font-size: clamp(1.6rem, 7.6vw, 2.5rem); }
+  .heading img + h1 { font-size: clamp(1.35rem, 6.65vw, 2.25rem); }
+}

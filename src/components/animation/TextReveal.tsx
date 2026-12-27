@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useEffect, createElement, type ReactNode } from "react";
+import { useRef, useEffect, type ReactNode } from "react";
 import { gsap, ScrollTrigger } from "@/lib/animations";
 
 type TextRevealProps = {
@@ -67,9 +67,6 @@ export default function TextReveal({
     </span>
   ));
 
-  return createElement(
-    as,
-    { ref: containerRef, className },
-    inner
-  );
+  const Tag = as;
+  return <Tag ref={containerRef} className={className}>{inner}</Tag>;
 }

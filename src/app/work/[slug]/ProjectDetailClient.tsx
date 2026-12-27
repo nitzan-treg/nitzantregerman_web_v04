@@ -5,7 +5,7 @@ import Link from "next/link";
 import FadeIn from "@/components/animation/FadeIn";
 import type { NitzanProject } from "@/data/nitzan-projects";
 import NitzanFooter from "@/app/NitzanFooter";
-import WaveHero, { makeTheme } from "@/components/WaveHero";
+import ProjectHero, { projectArt } from "@/components/ProjectHero";
 
 /* ── Category display labels ──────────────────────────── */
 
@@ -26,271 +26,6 @@ const categoryAccent: Record<string, string> = {
   community: "#0F0D14",
   projection: "#0D1014",
 };
-
-/* ── Peres Academy WaveHero config ────────────────────── */
-/* The WaveHero's default highlight layer paints at 0.75 opacity across
-   the entire top of the wave. With a saturated blue there, blue washes
-   out the whole hero even when the primary wave is orange (verified
-   empirically: palette-only attempts all read as "too blue"). So we
-   build the peres-academy hero from makeTheme and then dim the
-   highlight's opacity stops (0.75→0.25, 0.35→0.12) so the blue reads
-   as a cool accent at the top, letting the warm orange/brown primary
-   carry the composition. Component internals are untouched — this is
-   just per-instance parameterisation through the documented config API. */
-const peresAcademyWaveConfig = (() => {
-  const base = makeTheme({
-    primary: ["#C2410C", "#F97316", "#FDBA74"],   // burnt orange → bright orange → peach
-    highlight: ["#60A5FA", "#BFDBFE", "#FFFFFF"], // sky blue hint
-  });
-  return {
-    ...base,
-    highlight: {
-      ...base.highlight!,
-      gradient: {
-        ...base.highlight!.gradient,
-        stops: [
-          { offset: 0, color: "#60A5FA", opacity: 0.25 },
-          { offset: 60, color: "#BFDBFE", opacity: 0.12 },
-          { offset: 100, color: "#FFFFFF", opacity: 0 },
-        ],
-      },
-    },
-  };
-})();
-
-/* ── Paz Charge WaveHero config ───────────────────────── */
-/* Goal: a soft/faded yellow atmosphere with visible bright-yellow
-   "highlight" peaks punching through (the Paz fluffy-creature look:
-   golden fur mostly in soft light, with bright catchlights on top).
-   Achieved by DROPPING the primary layer's opacities (so the base
-   reads as a faded yellow wash) while keeping the highlight's
-   opacities relatively strong — that way the highlight layer
-   contrasts against the faded base and reads as bright peaks
-   riding on a soft background, rather than a uniform saturated
-   block. */
-const pazChargeWaveConfig = (() => {
-  const base = makeTheme({
-    primary: ["#854D0E", "#FDE047", "#FEFCE8"],   // mustard → bright yellow → near-white
-    highlight: ["#FFEB3B", "#FEF08A", "#FFFFFF"], // pure bright → pale yellow → white
-  });
-  return {
-    ...base,
-    primary: {
-      ...base.primary,
-      gradient: {
-        ...base.primary.gradient,
-        stops: [
-          { offset: 0, color: "#854D0E", opacity: 0.42 },  // was 0.5 — 15% reduction
-          { offset: 55, color: "#FDE047", opacity: 0.3 },  // was 0.35
-          { offset: 100, color: "#FEFCE8", opacity: 0 },
-        ],
-      },
-    },
-    highlight: {
-      ...base.highlight!,
-      gradient: {
-        ...base.highlight!.gradient,
-        stops: [
-          { offset: 0, color: "#FFEB3B", opacity: 0.42 },  // was 0.5 — 15% reduction
-          { offset: 60, color: "#FDE047", opacity: 0.3 },  // was 0.35
-          { offset: 100, color: "#FFFFFF", opacity: 0 },
-        ],
-      },
-    },
-  };
-})();
-
-/* ── ntLib WaveHero config ────────────────────────────── */
-/* Primary transitions deep indigo → emerald → pale mint; highlight
-   is bright sky-blue. All opacities reduced by 15% from the defaults
-   (primary 0.9→0.76, 0.75→0.64; highlight 0.75→0.64, 0.35→0.3) so
-   the whole hero reads slightly softer on the page. */
-const ntlibWaveConfig = (() => {
-  const base = makeTheme({
-    primary: ["#1E40AF", "#059669", "#A7F3D0"],   // deep indigo → emerald → pale mint
-    highlight: ["#38BDF8", "#BAE6FD", "#FFFFFF"], // bright sky-blue kiss
-  });
-  return {
-    ...base,
-    primary: {
-      ...base.primary,
-      gradient: {
-        ...base.primary.gradient,
-        stops: [
-          { offset: 0, color: "#1E40AF", opacity: 0.49 },  // another 20% reduction
-          { offset: 55, color: "#059669", opacity: 0.41 },
-          { offset: 100, color: "#A7F3D0", opacity: 0 },
-        ],
-      },
-    },
-    highlight: {
-      ...base.highlight!,
-      gradient: {
-        ...base.highlight!.gradient,
-        stops: [
-          { offset: 0, color: "#38BDF8", opacity: 0.41 },
-          { offset: 60, color: "#BAE6FD", opacity: 0.19 },
-          { offset: 100, color: "#FFFFFF", opacity: 0 },
-        ],
-      },
-    },
-  };
-})();
-
-/* ── Meshek Tzuriel WaveHero config ───────────────────── */
-/* The initial Tailwind-green palette (#16A34A / #4ADE80) read way too
-   vivid — real grass isn't a clean saturated green, it's an olive-
-   sage with brown/yellow undertones and low saturation. So we use
-   custom muted olive colours AND reduce opacity for a calm, natural
-   grass wash rather than a neon pop. */
-const meshekTzurielWaveConfig = (() => {
-  const base = makeTheme({
-    primary: ["#86A947", "#B8CC87", "#E4EBC6"],   // fresh spring-grass → pale sage → near-cream
-    highlight: ["#EAB308", "#FEF3C7", "#FFFFFF"], // small yellow kiss on wave 2 for visible motion contrast
-  });
-  return {
-    ...base,
-    primary: {
-      ...base.primary,
-      gradient: {
-        ...base.primary.gradient,
-        stops: [
-          { offset: 0, color: "#86A947", opacity: 0.55 },
-          { offset: 55, color: "#B8CC87", opacity: 0.4 },
-          { offset: 100, color: "#E4EBC6", opacity: 0 },
-        ],
-      },
-    },
-    highlight: {
-      ...base.highlight!,
-      gradient: {
-        ...base.highlight!.gradient,
-        stops: [
-          { offset: 0, color: "#EAB308", opacity: 0.22 },  // small yellow kiss — shows wave 2 motion
-          { offset: 60, color: "#FEF3C7", opacity: 0.1 },
-          { offset: 100, color: "#FFFFFF", opacity: 0 },
-        ],
-      },
-    },
-  };
-})();
-
-/* ── Whakatane WaveHero config ────────────────────────── */
-/* Sampled from the Whakatane reference still: vivid tropical cyan
-   swirls with a glowing warm-orange centre. First attempt with sky-500
-   (#0EA5E9) + orange-600 (#EA580C) read too dark & under-saturated,
-   so we pushed to the cyan family (#06B6D4 / #22D3EE / #A5F3FC) which
-   is visibly brighter and punchier, and a more vivid pure orange
-   (#F97316) at a slightly stronger opacity so the warm focal stands
-   out as a saturated pop rather than a muted tint. */
-const whakataneWaveConfig = (() => {
-  const base = makeTheme({
-    primary: ["#0EA5E9", "#38BDF8", "#BAE6FD"],   // sky-500 → sky-400 → sky-200 (saturated blue sky)
-    highlight: ["#FB923C", "#FED7AA", "#FFFFFF"], // orange-400 → orange-200 → white (softer)
-  });
-  return {
-    ...base,
-    primary: {
-      ...base.primary,
-      gradient: {
-        ...base.primary.gradient,
-        stops: [
-          { offset: 0, color: "#0EA5E9", opacity: 0.65 },  // saturated blue hue, lighter opacity
-          { offset: 55, color: "#38BDF8", opacity: 0.5 },
-          { offset: 100, color: "#BAE6FD", opacity: 0 },
-        ],
-      },
-    },
-    highlight: {
-      ...base.highlight!,
-      gradient: {
-        ...base.highlight!.gradient,
-        stops: [
-          { offset: 0, color: "#F97316", opacity: 0.5 },   // more saturated vivid orange
-          { offset: 60, color: "#FDBA74", opacity: 0.28 },
-          { offset: 100, color: "#FFFFFF", opacity: 0 },
-        ],
-      },
-    },
-  };
-})();
-
-/* ── Partner Fiber WaveHero config ────────────────────── */
-/* Turquoise primary with a dimmed yellow accent. The first attempt at
-   teal-800 (#115E59) read too dark and saturated, so the primary uses
-   lighter teal family colours AND reduced opacity to get a bright,
-   airy turquoise wash rather than a heavy block. Yellow highlight is
-   dimmed for the same reason as peres-academy (warm-over-cool washes
-   the hero at default 0.75 opacity). */
-const partnerFiberWaveConfig = (() => {
-  const base = makeTheme({
-    primary: ["#2DD4BF", "#5EEAD4", "#CCFBF1"],   // teal-400 → teal-300 → teal-100 (lighter)
-    highlight: ["#FDE047", "#FEF3C7", "#FFFFFF"], // yellow-300 → pale → white
-  });
-  return {
-    ...base,
-    primary: {
-      ...base.primary,
-      gradient: {
-        ...base.primary.gradient,
-        stops: [
-          { offset: 0, color: "#2DD4BF", opacity: 0.55 },  // reduced from 0.9
-          { offset: 55, color: "#5EEAD4", opacity: 0.4 },  // reduced from 0.75
-          { offset: 100, color: "#CCFBF1", opacity: 0 },
-        ],
-      },
-    },
-    highlight: {
-      ...base.highlight!,
-      gradient: {
-        ...base.highlight!.gradient,
-        stops: [
-          { offset: 0, color: "#FDE047", opacity: 0.3 },   // dimmed yellow accent
-          { offset: 60, color: "#FEF3C7", opacity: 0.15 },
-          { offset: 100, color: "#FFFFFF", opacity: 0 },
-        ],
-      },
-    },
-  };
-})();
-
-/* ── Cellcom Fiber WaveHero config ────────────────────── */
-/* Same pure-purple palette, but both the primary and highlight layers
-   are dimmed from their default opacities so the whole hero reads as
-   a softer, more faded purple wash rather than a saturated block of
-   colour. Primary 0.9/0.75 → 0.55/0.4; highlight 0.75/0.35 → 0.35/0.15.
-   The wave geometry is identical to every other project. */
-const cellcomFiberWaveConfig = (() => {
-  const base = makeTheme({
-    primary: ["#4C1D95", "#9333EA", "#DDD6FE"],   // violet-900 → purple-600 → lavender
-    highlight: ["#A78BFA", "#DDD6FE", "#FFFFFF"], // violet-400 → lavender → white
-  });
-  return {
-    ...base,
-    primary: {
-      ...base.primary,
-      gradient: {
-        ...base.primary.gradient,
-        stops: [
-          { offset: 0, color: "#4C1D95", opacity: 0.55 },
-          { offset: 55, color: "#9333EA", opacity: 0.4 },
-          { offset: 100, color: "#DDD6FE", opacity: 0 },
-        ],
-      },
-    },
-    highlight: {
-      ...base.highlight!,
-      gradient: {
-        ...base.highlight!.gradient,
-        stops: [
-          { offset: 0, color: "#A78BFA", opacity: 0.35 },
-          { offset: 60, color: "#DDD6FE", opacity: 0.15 },
-          { offset: 100, color: "#FFFFFF", opacity: 0 },
-        ],
-      },
-    },
-  };
-})();
 
 /* ── Vimeo embed ──────────────────────────────────────── */
 
@@ -569,7 +304,6 @@ type Props = {
 
 export default function ProjectDetailClient({
   project,
-  prevProject,
   nextProject,
 }: Props) {
   const hasMultipleVimeo =
@@ -578,143 +312,31 @@ export default function ProjectDetailClient({
   const accent = categoryAccent[project.category] ?? "#0D0D14";
   const hasVideos = project.videos && project.videos.length > 0;
 
-  // Projects that use the animated <WaveHero> gradient as their hero
-  // instead of an image/video. They share a layout treatment: category
-  // label + subtitle hidden, title centered, pulled up with a big
-  // negative margin so the title sits near the nav rather than floating
-  // below the blurred wave.
-  const isWaveHero =
-    project.slug === "showreel-2025" ||
-    project.slug === "pelephone-5g" ||
-    project.slug === "peres-academy" ||
-    project.slug === "cellcom-fiber" ||
-    project.slug === "paz-charge" ||
-    project.slug === "partner-fiber" ||
-    project.slug === "whakatane" ||
-    project.slug === "meshek-tzuriel" ||
-    project.slug === "ntlib";
+  const art = projectArt[project.slug];
 
   return (
     <>
-      {/* ── HERO IMAGE (compact, full-cover) ──────────── */}
-      {project.slug !== "showreel-2025" && project.slug !== "peres-academy" && project.slug !== "cellcom-fiber" && project.slug !== "pelephone-5g" && project.slug !== "paz-charge" && project.slug !== "partner-fiber" && project.slug !== "whakatane" && project.slug !== "meshek-tzuriel" && project.slug !== "ntlib" && project.slug !== "tlv-hug" && (
-        <section className="relative w-full overflow-hidden h-[50vh] md:h-[60vh]">
-          <Image
-            src={project.thumbnail}
-            alt={project.title}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent" />
-        </section>
-      )}
-
-      {/* ── PELEPHONE 5G: sky-blue with a purple hint WaveHero ── */}
-      {/* Palette sampled from the project's "Bouncy" game-world artwork —
-          deep sky shadow → vivid cyan-sky → pale cyan fade for the main
-          wave. Highlight layer carries the small purple accent on top so
-          the overall composition reads mostly blue with just a tint. */}
-      {project.slug === "pelephone-5g" && (
-        <WaveHero palette={{
-          primary: ["#0C4A6E", "#0EA5E9", "#BAE6FD"],
-          highlight: ["#A78BFA", "#DDD6FE", "#FFFFFF"],
-        }} />
-      )}
-
-      {/* ── PERES ACADEMY: orange-dominant "Doctor Strange portal" WaveHero ── */}
-      {/* Config is built above (peresAcademyWaveConfig) because we need
-          to dim the highlight opacity — the standard palette API runs
-          the highlight at 0.75 opacity which causes saturated blue to
-          dominate. Dimmed to ~0.25 it reads as a cool accent only. */}
-      {project.slug === "peres-academy" && (
-        <WaveHero config={peresAcademyWaveConfig} />
-      )}
-
-      {/* ── CELLCOM FIBER: pure purple WaveHero ───────── */}
-      {/* Config is built above (cellcomFiberWaveConfig) because we dim
-          both the primary and highlight opacities for a softer, more
-          faded purple wash — the default saturations read too heavy
-          for this project's atmosphere. */}
-      {project.slug === "cellcom-fiber" && (
-        <WaveHero config={cellcomFiberWaveConfig} />
-      )}
-
-      {/* ── PAZ CHARGE: sunny yellow WaveHero ─────────── */}
-      {/* Config is built above (pazChargeWaveConfig) because we boost
-          the primary's mid-stop and the highlight to pure vivid yellow
-          for multiple layers of bright-yellow moments — a plain
-          palette-only version felt too unified. */}
-      {project.slug === "paz-charge" && (
-        <WaveHero config={pazChargeWaveConfig} />
-      )}
-
-      {/* ── PARTNER FIBER: turquoise + yellow WaveHero ── */}
-      {/* Config is built above (partnerFiberWaveConfig) because we dim
-          the warm yellow highlight so the cool turquoise primary stays
-          dominant — matching the Partner fiber brand film's turquoise-
-          field-with-yellow-accent-lines composition. */}
-      {project.slug === "partner-fiber" && (
-        <WaveHero config={partnerFiberWaveConfig} />
-      )}
-
-      {/* ── WHAKATANE: sky blue + orange wood WaveHero ── */}
-      {/* Config is built above (whakataneWaveConfig). Bright sky-blue
-          primary with a moderately dimmed orange highlight — the warm
-          centre of the Whakatane reference artwork against its cool
-          surround. */}
-      {project.slug === "whakatane" && (
-        <WaveHero config={whakataneWaveConfig} />
-      )}
-
-      {/* ── MESHEK TZURIEL: natural grass green WaveHero ── */}
-      {/* Config is built above (meshekTzurielWaveConfig) because we use
-          desaturated olive-sage tones at reduced opacity — real grass,
-          not neon Tailwind green. */}
-      {project.slug === "meshek-tzuriel" && (
-        <WaveHero config={meshekTzurielWaveConfig} />
-      )}
-
-      {/* ── ntLib: deep blue → green + bright sky highlight ── */}
-      {/* Config is built above (ntlibWaveConfig) — opacities reduced
-          15% from defaults for a softer overall presence. */}
-      {project.slug === "ntlib" && (
-        <WaveHero config={ntlibWaveConfig} />
-      )}
-
-      {/* ── SHOWREEL: blurred orange wave hero ──────── */}
-      {/* See /src/components/WaveHero/README.md for the full API. To
-          change palette per project: just pass a different preset name
-          ("blue" | "purple" | "green" | "gold" | "pink" | "teal") or a
-          custom { primary: [...], highlight: [...] } object. */}
-      {project.slug === "showreel-2025" && <WaveHero palette="orange" />}
-
-      {/* ── TITLE + META ──────────────────────────────── */}
-      {/* For WaveHero projects we NEVER change the WaveHero itself — its
-          dimensions and fade geometry are tuned and locked. Instead we
-          pull the entire rest of the page UP with a negative margin on
-          the title section (everything below flows up with it) so the
-          title sits near the nav at a normal hero position, and the
-          bottom padding matches the video's bottom padding so the gap
-          title→video equals video→next-text. tlv-hug renders its own
-          centered title (icon + text) inside its custom section below. */}
-      {project.slug !== "tlv-hug" && (
-        <div
-          className={`${
-            isWaveHero
-              ? "pt-0 pb-10 md:pb-14 -mt-[8vh] md:-mt-[34vh]"
-              : "py-12 md:py-16"
-          } px-6 sm:px-10 md:px-[8%] lg:px-[12%] xl:px-[20%] relative z-10`}
-        >
-          <div className={` ${isWaveHero ? "text-center" : ""}`}>
-            {!isWaveHero && (
-              <FadeIn direction="up">
-                <p className="text-brand-muted text-sm font-medium tracking-[0.2em] uppercase mb-4">
-                  {categoryLabels[project.category] ?? project.category}
-                </p>
-              </FadeIn>
-            )}
+      {art ? (
+        <ProjectHero art={art} title={project.title} />
+      ) : (
+        <>
+          <section className="relative w-full overflow-hidden h-[50vh] md:h-[60vh]">
+            <Image
+              src={project.thumbnail}
+              alt={project.title}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent" />
+          </section>
+          <div className="relative z-10 px-6 py-12 sm:px-10 md:px-[8%] md:py-16 lg:px-[12%] xl:px-[20%]">
+            <FadeIn direction="up">
+              <p className="text-brand-muted text-sm font-medium tracking-[0.2em] uppercase mb-4">
+                {categoryLabels[project.category] ?? project.category}
+              </p>
+            </FadeIn>
             <FadeIn direction="up" delay={0.08}>
               <h1
                 className="text-brand-text font-light tracking-tight"
@@ -723,15 +345,13 @@ export default function ProjectDetailClient({
                 {project.title}
               </h1>
             </FadeIn>
-            {!isWaveHero && (
-              <FadeIn direction="up" delay={0.16}>
-                <p className="text-brand-muted mt-2 text-xl md:text-2xl font-light">
-                  {project.subtitle}
-                </p>
-              </FadeIn>
-            )}
+            <FadeIn direction="up" delay={0.16}>
+              <p className="text-brand-muted mt-2 text-xl md:text-2xl font-light">
+                {project.subtitle}
+              </p>
+            </FadeIn>
           </div>
-        </div>
+        </>
       )}
 
       {/* ── PLAYABLE VIDEO (with controls, ~60% width) ── */}
@@ -825,7 +445,7 @@ export default function ProjectDetailClient({
           >
             <div className="">
               <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                {project.videos?.map((src, i) => (
+                {project.videos?.map((src) => (
                   <InlineVideo key={src} src={src} aspect="16/9" />
                 ))}
               </div>
@@ -1253,28 +873,6 @@ export default function ProjectDetailClient({
       {/* ── TLV HUG: custom layout ──────────────────── */}
       {project.slug === "tlv-hug" && (
         <>
-          {/* ── Centered title: SideFX Houdini mark + group name ── */}
-          <section className="pt-24 md:pt-32 pb-8 md:pb-10 px-6 sm:px-10 md:px-[4%] lg:px-[6%] xl:px-[10%]">
-            <FadeIn direction="up">
-              <div className="flex items-center justify-center gap-3 md:gap-4">
-                <Image
-                  src="/assets/images/sidefx-banner.png"
-                  alt=""
-                  width={512}
-                  height={512}
-                  className="h-10 w-10 md:h-12 md:w-12 flex-shrink-0 object-contain"
-                  priority
-                />
-                <h1
-                  className="text-brand-text font-light tracking-tight"
-                  style={{ fontSize: "clamp(1.8rem, 4vw, 2.8rem)" }}
-                >
-                  {project.title}
-                </h1>
-              </div>
-            </FadeIn>
-          </section>
-
           {/* ── Intro paragraph (centered, bold) ── */}
           <section className="pb-16 md:pb-24 px-6 sm:px-10 md:px-[4%] lg:px-[6%] xl:px-[10%]">
             <FadeIn direction="up">
