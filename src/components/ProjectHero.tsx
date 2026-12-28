@@ -14,8 +14,8 @@ export const projectArt: Partial<Record<string, Art>> = {
   "peres-academy": { wide: "03", tint: "#eac6b0" }, // Rimlight
   "pelephone-5g": { wide: "24", tint: "#a5cdea" }, // Phase Shift
   "cellcom-fiber": { wide: "05", tint: "#d2bce9" }, // Threshold
-  "tlv-hug": { // Handshake / Undertow
-    wide: "16", small: "26", tint: "#fac5b7", mark: "/assets/images/sidefx-banner.png",
+  "tlv-hug": { // Afterlight
+    wide: "01", tint: "#f5bc94", mark: "/assets/images/sidefx-banner.png",
   },
   "partner-fiber": { wide: "17", tint: "#b1e2d7" }, // Glissando
   whakatane: { wide: "08", tint: "#a2ddf5" }, // Aperture
