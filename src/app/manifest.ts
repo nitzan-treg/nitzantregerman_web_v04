@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description:
       "Portfolio of Nitzan Tregerman, freelance motion designer and visual effects artist.",
     start_url: "/",
-    display: "standalone",
+    display: "browser",
     background_color: "#ffffff",
     theme_color: "#ffffff",
     icons: [
