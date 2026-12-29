@@ -83,7 +83,7 @@ function FilmOpening() {
         <FadeIn className="ms-intro">
           <h2>A delivery in orbit</h2>
           <p>Moonshot Space wanted to show how their electromagnetic launcher, MAGNETAR, could send a small spacecraft called ION to refuel a satellite in orbit.</p>
-          <p>I brought Yonatan and Roy together to make <em>Delivering Space</em>. I produced the film from the first treatment to the final mix. Over five months we drew the storyboards, planned every shot in 3D, animated and rendered the flight, then cut the film and built its sound.</p>
+          <p>I brought Yonatan Bary and Roy Zilbersher together to make <em>Delivering Space</em>. I produced the film from the first treatment to the final mix. Over five months we drew the storyboards, planned every shot in 3D, animated and rendered the flight, then cut the film and built its sound.</p>
         </FadeIn>
       </div>
 
