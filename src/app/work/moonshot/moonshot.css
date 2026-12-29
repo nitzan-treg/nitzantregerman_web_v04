@@ -326,6 +326,9 @@ html[data-ms-reading] nav[aria-label="Portfolio navigation"].mix-blend-differenc
 /* The clips are 16:9. Avoid WebKit fitting them to its initial 2:1 video surface. */
 .studio-media video { object-fit: fill; }
 .studio-view > :is(img, .studio-media) { grid-area: 1 / 2; pointer-events: auto; }
+.ms .studio-media { position: relative; transition: none; }
+.studio-media[inert] { opacity: 0; }
+.studio-media canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .studio-media:focus-visible { outline: 2px solid white; outline-offset: 3px; }
 .studio-view figcaption {
   grid-area: 1 / 1;
