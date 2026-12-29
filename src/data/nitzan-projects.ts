@@ -87,6 +87,17 @@ export const nitzanProfile = {
 
 export const moonshotThumbnail = img("moonshot-orbit.jpg");
 export const magnumThumbnail = "/assets/magnum/cone.webp";
+export const magnumCredits = [
+  { role: "Client", name: "MAGNUM" },
+  { role: "Agency", name: "McCann Tel-Aviv" },
+  { role: "Post-production", name: "Screen Productions" },
+  { role: "Head of production", name: "Dganit Raisman Slutzky", profile: "https://www.linkedin.com/in/dganit-raisman-251b92235/" },
+  { role: "Creative director & VFX supervisor", name: "Shimri Gershonovic", profile: "https://www.linkedin.com/in/shimrig/" },
+  { role: "Post producer", name: "Mia Bahat" },
+  { role: "3D, VFX & animation", name: "שנאור שוראקי" },
+  { role: "Waffle fracture & animation", name: "Nitzan Tregerman" },
+  { role: "Sound design", name: "Barak Shalit", profile: "https://www.linkedin.com/in/barak-shalit-84423a14/" },
+];
 
 export const nitzanProjects: NitzanProject[] = [
   {
@@ -98,11 +109,7 @@ export const nitzanProjects: NitzanProject[] = [
       "Screen Productions asked me to tear open a waffle cone for a six-second Magnum commercial. I built a procedural setup to control where the waffle split and how the pieces flew apart.",
     ],
     tools: ["Houdini", "Blender"],
-    credits: [
-      { role: "Brand", name: "Magnum" },
-      { role: "Production", name: "Screen Productions" },
-      { role: "Fracture & animation", name: "Nitzan Tregerman" },
-    ],
+    credits: magnumCredits,
     thumbnail: magnumThumbnail,
     fullFramePreview: vid("magnum-waffle.mp4"),
     images: [magnumThumbnail, "/assets/magnum/detail.webp"],

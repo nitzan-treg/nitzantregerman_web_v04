@@ -1,28 +1,29 @@
 "use client";
 
 import Link from "next/link";
+import { magnumCredits } from "@/data/nitzan-projects";
 import ProjectHero from "@/components/ProjectHero";
 import NitzanFooter from "@/app/NitzanFooter";
 import { Chapter, Compare, Icon, Project, Watch } from "./Media";
 
 const art = {
-  wide: "742", tint: "#efe8db",
-  motion: { fallbackVideo: "magnum-742", fps: 30, maxPixels: { small: 510000, wide: 1500000 } },
+  wide: "746", tint: "#efe8db",
+  motion: { fallbackVideo: "magnum-746", fps: 30, maxPixels: { small: 510000, wide: 2100000 } },
 };
-
-const credits = [
-  ["Brand", "Magnum"],
-  ["Production", "Screen Productions"],
-  ["Fracture & animation", "Nitzan Tregerman"],
-  ["Tools", "Houdini, Blender"],
-];
 
 function End() {
   return <>
     <section className="mg-credits mg-column">
       <h2>Credits</h2>
       <dl>
-        {credits.map(([role, name]) => <div key={role}><dt>{role}</dt><dd>{name}</dd></div>)}
+        {magnumCredits.map(({ role, name, profile }) => <div key={role}>
+          <dt>{role}</dt>
+          <dd>{profile
+            ? <a href={profile} target="_blank" rel="noopener noreferrer">{name}</a>
+            : <bdi>{name}</bdi>}
+          </dd>
+        </div>)}
+        <div><dt>Tools</dt><dd>Houdini, Blender</dd></div>
       </dl>
       <div className="mg-links">
         <Link href="/" scroll={false}><Icon name="back" /> All work</Link>
