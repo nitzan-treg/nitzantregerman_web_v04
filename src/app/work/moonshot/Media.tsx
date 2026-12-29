@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import {
-  useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject,
+  useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject,
 } from "react";
 
 export const media = (name: string) => name.endsWith(".mp4")
@@ -26,8 +26,7 @@ export function usePoster(ref: RefObject<HTMLElement | null>, src: string, eager
   return ready ? media(src) : undefined;
 }
 
-// A visitor can scrub a reduced-motion poster before the file
-// has loaded. Defer only that first seek and keep the latest drag position.
+// A chapter can be selected before the full film has loaded.
 const waiting = new WeakMap<HTMLVideoElement, number>();
 export function seekTo(video: HTMLVideoElement, seconds: number) {
   if (video.readyState >= 1) {
@@ -45,45 +44,14 @@ export function seekTo(video: HTMLVideoElement, seconds: number) {
   if (video.networkState !== video.NETWORK_LOADING) video.load();
 }
 
-// A native range does not emit an input event when Home or End is pressed
-// on the matching frame. Honor the request even if the loop is about to wrap.
-export function frameBoundary(event: KeyboardEvent<HTMLInputElement>, seek: (index: number) => void) {
-  if (event.key !== "Home" && event.key !== "End") return;
-  event.preventDefault();
-  const index = event.key === "Home" ? 0 : Number(event.currentTarget.max);
-  event.currentTarget.valueAsNumber = index;
-  seek(index);
-}
-
-const soughtFrame = new WeakMap<HTMLVideoElement, number>();
-export function seekFrame(video: HTMLVideoElement, index: number) {
-  soughtFrame.set(video, index);
-  // Aim just inside the frame, clear of timestamp rounding at the boundary.
-  seekTo(video, (index + .05) / 24);
-}
-
-// Follow decoded frames, including seeks made while playback is paused.
-// Only the matched renders use the returned frame number, at the film's 24 fps.
-export function trackFrames(video: HTMLVideoElement, onFrame: (sample: number) => void) {
+// Draw the comparison and launch studies when a new frame is available.
+export function trackFrames(video: HTMLVideoElement, onFrame: () => void) {
   let id = 0;
-  function update(seconds: number) {
-    if (!video.seeking && video.readyState >= 2) onFrame(Math.floor(seconds * 24 + .001));
+  function current() {
+    if (!video.seeking && video.readyState >= 2) onFrame();
   }
-  const current = () => update(video.currentTime);
-  const settled = () => {
-    if (video.seeking) return;
-    const requested = soughtFrame.get(video);
-    soughtFrame.delete(video);
-    // A busy decoder can finish a paused seek one or more frames late.
-    // Correct only the latest request, once, and never interrupt playback.
-    if (requested !== undefined && video.paused && Math.floor(video.currentTime * 24) !== requested) {
-      seekTo(video, (requested + .05) / 24);
-      return;
-    }
+  const tick = () => {
     current();
-  };
-  const tick = (_now?: number, metadata?: VideoFrameCallbackMetadata) => {
-    update(metadata?.mediaTime ?? video.currentTime);
     if (video.paused) return;
     id = video.requestVideoFrameCallback ? video.requestVideoFrameCallback(tick) : requestAnimationFrame(tick);
   };
@@ -95,14 +63,14 @@ export function trackFrames(video: HTMLVideoElement, onFrame: (sample: number) =
   video.addEventListener("playing", start);
   video.addEventListener("pause", stop);
   video.addEventListener("loadeddata", current);
-  video.addEventListener("seeked", settled);
+  video.addEventListener("seeked", current);
   if (!video.paused) start();
   return () => {
     stop();
     video.removeEventListener("playing", start);
     video.removeEventListener("pause", stop);
     video.removeEventListener("loadeddata", current);
-    video.removeEventListener("seeked", settled);
+    video.removeEventListener("seeked", current);
   };
 }
 
@@ -259,11 +227,7 @@ export function useLoop(ref: RefObject<HTMLVideoElement | null>, name: string) {
     if (video.paused) void video.play().catch(() => {});
     else video.pause();
   }, [ref]);
-  const pause = useCallback(() => {
-    intent.current = false;
-    ref.current?.pause();
-  }, [ref]);
-  return { playing, toggle, pause };
+  return { playing, toggle };
 }
 
 export function Loop({ name, label, videoRef, showToggle = true }: {
