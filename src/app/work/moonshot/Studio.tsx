@@ -41,7 +41,7 @@ function StudioTile({ index, open }: {
   }
   return (
     <div className={profile ? "studio-profile" : "studio-macro"}>
-      {!profile && <Loop name={"studio/" + study.id + "-small"} label={study.motion} videoRef={videoRef} showToggle={false} />}
+      {!profile && <Loop name={"studio/" + study.id + "-small"} label={study.motion} videoRef={videoRef} />}
       <button className="studio-open" aria-haspopup="dialog"
         aria-label={"Enlarge " + study.title} onClick={expand}>
         {profile && <Still src={"studio/" + study.id + ".webp"} alt={study.alt} />}
@@ -181,7 +181,6 @@ function StudioViewer({ initial, close }: { initial: Selection; close: () => voi
           {studies.map((item, i) => (
             <button key={item.id} aria-label={item.title} aria-pressed={selected === i} onClick={() => setView(view => choose(view, i))}>
               <Still src={"studio/" + item.id + ".webp"} alt="" eager />
-              {item.motion && <Icon name="play" />}
             </button>
           ))}
         </div>

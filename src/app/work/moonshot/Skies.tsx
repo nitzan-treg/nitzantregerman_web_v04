@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { Icon, media, trackFrames, useLoop, usePoster } from "./Media";
+import { media, trackFrames, useLoop, usePoster } from "./Media";
 
 // Tile numbers refer to the original 3 × 3 poster, independent of slide order.
 const studies = [
@@ -35,7 +35,7 @@ function useSkyFrames(selected: number | null) {
   const moveTo = useRef<(index: number | null) => void>(() => {});
   const poster = usePoster(video, asset + ".webp");
   const src = poster ? media(asset + ".mp4") : undefined;
-  const { playing, toggle } = useLoop(video, src ?? "");
+  useLoop(video, src ?? "");
 
   useEffect(() => {
     const element = video.current!;
@@ -118,12 +118,12 @@ function useSkyFrames(selected: number | null) {
   }, [asset, poster]);
 
   useEffect(() => { moveTo.current(selected); }, [selected, poster]);
-  return { video, src, canvas, boundaries, playing, toggle };
+  return { video, src, canvas, boundaries };
 }
 
 export default function Skies() {
   const [selected, select] = useState<number | null>(null);
-  const { video, src, canvas, boundaries, playing, toggle } = useSkyFrames(selected);
+  const { video, src, canvas, boundaries } = useSkyFrames(selected);
   const active = selected ?? count - 1;
   const drag = useRef<number | null>(null);
   const origin = useRef<{ x: number; index: number } | null>(null);
@@ -178,9 +178,6 @@ export default function Skies() {
           }}
           onPointerUp={() => { drag.current = null; }}
           onPointerCancel={() => { drag.current = null; reset(); }} />
-        <button className="ms-toggle" aria-label={(playing ? "Pause" : "Play") + " launch studies"} onClick={toggle}>
-          <Icon name={playing ? "pause" : "play"} />
-        </button>
       </div>
       <figcaption>
         <span><span className="cut-count">0{active + 1}</span>{studies[active].name}</span>

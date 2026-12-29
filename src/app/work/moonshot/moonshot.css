@@ -73,22 +73,11 @@ html[data-ms-reading] nav[aria-label="Portfolio navigation"].mix-blend-differenc
 .ms .ms-loop video {
   width: 100%; height: 100%; display: block; object-fit: cover;
 }
-.ms-toggle, .ms-round, .ms-plus, .ms-line span, .ms-close {
+.ms-round, .ms-plus, .ms-line span, .ms-close {
   display: grid;
   place-items: center;
   border-radius: 50%;
 }
-.ms-toggle {
-  width: 42px; height: 42px;
-  position: absolute;
-  bottom: 12px; right: 12px;
-  background: #0006;
-  color: white;
-  backdrop-filter: blur(10px);
-  transition: background-color .25s;
-}
-.ms-toggle svg { width: 16px; }
-.ms-toggle:hover { background: #000b; }
 .ms-play-label {
   display: flex; align-items: center; gap: clamp(9px, 1.2vw, 18px);
   font-size: clamp(1rem, 1.38vw, 1.4rem);
@@ -203,7 +192,6 @@ html[data-ms-reading] nav[aria-label="Portfolio navigation"].mix-blend-differenc
 .ms-closing { background: #000; position: relative; }
 @media (max-width: 767px) {
   .ms-wipe-controls button { font-size: .82rem; }
-  .ms-toggle { width: 38px; height: 38px; bottom: 6px; right: 6px; }
   .ms-player { width: 100%; padding: 58px 0; }
   .ms-player-heading, .ms-chapters { padding-inline: 18px; }
   .ms-chapters { justify-content: start; }
@@ -340,10 +328,9 @@ html[data-ms-reading] nav[aria-label="Portfolio navigation"].mix-blend-differenc
   grid-area: 2 / 2; pointer-events: auto;
   display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(4px, .6vw, 10px);
 }
-.studio-strip button { position: relative; opacity: .65; }
+.studio-strip button { opacity: .65; }
 .studio-strip button:is(:hover, :focus-visible, [aria-pressed=true]) { opacity: 1; }
 .studio-strip button[aria-pressed=true] { outline: 1px solid #fff; outline-offset: 1px; }
-.studio-strip svg { position: absolute; left: 4%; bottom: 6%; width: clamp(12px, 1.05vw, 18px); height: auto; }
 @media (max-width: 959px) {
   .studio-view { width: min(90%, 130dvh); grid-template-columns: minmax(0, 1fr); }
   .studio-view > :is(img, .studio-media) { grid-area: 1 / 1; }

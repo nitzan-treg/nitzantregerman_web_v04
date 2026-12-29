@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import {
-  useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject,
+  useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject,
 } from "react";
 
 export const media = (name: string) => name.endsWith(".mp4")
@@ -74,7 +74,7 @@ export function trackFrames(video: HTMLVideoElement, onFrame: () => void) {
   };
 }
 
-export function Icon({ name }: { name: "play" | "pause" | "close" | "prev" | "expand" | "drag" | "arrow" }) {
+export function Icon({ name }: { name: "play" | "close" | "prev" | "expand" | "drag" | "arrow" }) {
   const paths = {
     close: "M5 5L19 19M19 5L5 19",
     prev: "M21 12H3m7-7-7 7 7 7",
@@ -85,8 +85,7 @@ export function Icon({ name }: { name: "play" | "pause" | "close" | "prev" | "ex
   return (
     <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
       {name === "play" ? <path fill="currentColor" d="M6 3.5v17L21 12Z" /> :
-        name === "pause" ? <path fill="currentColor" d="M5.5 4h4v16h-4zm9 0h4v16h-4z" /> :
-          <path d={paths[name]} stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" />}
+        <path d={paths[name]} stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" />}
     </svg>
   );
 }
@@ -179,18 +178,15 @@ export function FilmButton() {
   );
 }
 
-// Load visible clips only. A deliberate pause survives scrolling, tab changes and the film dialog.
+// Only run visible previews while the page is active and no viewer is open.
 export function useLoop(ref: RefObject<HTMLVideoElement | null>, name: string) {
-  const [playing, setPlaying] = useState(false);
-  const intent = useRef<boolean | null>(null);
   useEffect(() => {
     const video = ref.current!;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     let visible = false;
     const update = () => {
-      const enabled = intent.current ?? (!motion.matches && !saveData);
-      if (visible && enabled && !document.hidden && !document.querySelector(".ms-overlay[open]")) {
+      if (visible && !motion.matches && !saveData && !document.hidden && !document.querySelector(".ms-overlay[open]")) {
         void video.play().catch(() => {});
       } else video.pause();
     };
@@ -199,21 +195,16 @@ export function useLoop(ref: RefObject<HTMLVideoElement | null>, name: string) {
       update();
     }, { threshold: [0, 0.05] });
     observer.observe(video);
-    const play = () => setPlaying(true);
     const pause = () => {
       // Some WebKit decoders pause when the native loop seeks back to zero.
-      // Recheck visibility, motion preferences and any explicit pause first.
       if (video.loop && video.seeking && video.currentTime < .1) update();
-      setPlaying(!video.paused);
     };
-    video.addEventListener("play", play);
     video.addEventListener("pause", pause);
     motion.addEventListener("change", update);
     document.addEventListener("visibilitychange", update);
     document.addEventListener("moonshot:overlay", update);
     return () => {
       observer.disconnect();
-      video.removeEventListener("play", play);
       video.removeEventListener("pause", pause);
       video.pause();
       motion.removeEventListener("change", update);
@@ -221,31 +212,19 @@ export function useLoop(ref: RefObject<HTMLVideoElement | null>, name: string) {
       document.removeEventListener("moonshot:overlay", update);
     };
   }, [ref, name]);
-  const toggle = useCallback(() => {
-    const video = ref.current!;
-    intent.current = video.paused;
-    if (video.paused) void video.play().catch(() => {});
-    else video.pause();
-  }, [ref]);
-  return { playing, toggle };
 }
 
-export function Loop({ name, label, videoRef, showToggle = true }: {
-  name: string; label: string; videoRef?: RefObject<HTMLVideoElement | null>; showToggle?: boolean;
+export function Loop({ name, label, videoRef }: {
+  name: string; label: string; videoRef?: RefObject<HTMLVideoElement | null>;
 }) {
   const ownRef = useRef<HTMLVideoElement>(null);
   const ref = videoRef ?? ownRef;
-  const { playing, toggle } = useLoop(ref, name);
+  useLoop(ref, name);
   const poster = usePoster(ref, name.replace(/^shots\//, "frame/") + ".webp");
   return (
     <div className="ms-loop">
       <video key={name} ref={ref} muted playsInline loop preload="none"
         aria-label={label} poster={poster} src={media(name + ".mp4")} />
-      {showToggle && (
-        <button className="ms-toggle" onClick={toggle} aria-label={(playing ? "Pause " : "Play ") + label}>
-          <Icon name={playing ? "pause" : "play"} />
-        </button>
-      )}
     </div>
   );
 }
