@@ -20,8 +20,8 @@ export type NitzanProject = {
   thumbnail: string;
   /** Looping video used as card thumbnail on homepage (replaces static image) */
   thumbnailVideo?: string;
-  /** Optional preview over the still on hover or keyboard focus. */
-  hoverVideo?: string;
+  /** Uncropped loop shared by the homepage and Next Project cards. */
+  fullFramePreview?: string;
   images: string[];
   /** Main playable video with controls (top of project page) */
   heroVideo?: string;
@@ -104,7 +104,7 @@ export const nitzanProjects: NitzanProject[] = [
       { role: "Sound", name: "Roy Zilbersher" },
     ],
     thumbnail: moonshotThumbnail,
-    hoverVideo: vid("moonshot-preview.mp4"),
+    fullFramePreview: vid("moonshot-orbit-field-approach.mp4"),
     images: ["/assets/moonshot/horizon.jpg"],
     heroVideo: vid("moonshot-delivering-space.mp4"),
     featured: true,

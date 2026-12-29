@@ -6,6 +6,7 @@ import FadeIn from "@/components/animation/FadeIn";
 import type { NitzanProject } from "@/data/nitzan-projects";
 import NitzanFooter from "@/app/NitzanFooter";
 import ProjectHero, { projectArt } from "@/components/ProjectHero";
+import ThumbnailLoop from "@/components/ThumbnailLoop";
 
 /* ── Category display labels ──────────────────────────── */
 
@@ -1546,14 +1547,18 @@ export default function ProjectDetailClient({
             </FadeIn>
             <FadeIn direction="up" delay={0.1}>
               <div className="relative aspect-[16/9] w-full overflow-hidden">
-                <Image
-                  src={nextProject.thumbnail}
-                  alt={nextProject.title}
-                  fill
-                  sizes="(min-width: 1200px) 1200px, 100vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-                  loading="lazy"
-                />
+                {nextProject.fullFramePreview ? (
+                  <ThumbnailLoop src={nextProject.fullFramePreview} poster={nextProject.thumbnail} />
+                ) : (
+                  <Image
+                    src={nextProject.thumbnail}
+                    alt={nextProject.title}
+                    fill
+                    sizes="(min-width: 1200px) 1200px, 100vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                    loading="lazy"
+                  />
+                )}
               </div>
             </FadeIn>
           </Link>

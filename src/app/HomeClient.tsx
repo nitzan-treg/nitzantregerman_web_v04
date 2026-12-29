@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import ThumbnailLoop from "@/components/ThumbnailLoop";
 import { gsap, ScrollTrigger } from "@/lib/animations";
 import {
   nitzanProfile,
@@ -16,26 +17,16 @@ import NitzanFooter from "./NitzanFooter";
 /* ------------------------------------------------------------------ */
 
 function NitzanProjectCard({ project }: { project: NitzanProject }) {
-  const [previewing, setPreviewing] = useState(false);
-
-  function startPreview() {
-    if (project.hoverVideo && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-      setPreviewing(true);
-    }
-  }
-
   return (
     <Link
       href={`/work/${project.slug}`}
       scroll={false}
       className="group block"
-      onPointerEnter={(e) => { if (e.pointerType === "mouse") startPreview(); }}
-      onPointerLeave={() => setPreviewing(false)}
-      onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) startPreview(); }}
-      onBlur={() => setPreviewing(false)}
     >
       <figure className="relative aspect-[16/9] overflow-hidden">
-        {project.thumbnailVideo ? (
+        {project.fullFramePreview ? (
+          <ThumbnailLoop src={project.fullFramePreview} poster={project.thumbnail} />
+        ) : project.thumbnailVideo ? (
           <video
             src={project.thumbnailVideo}
             poster={project.thumbnail}
@@ -52,18 +43,7 @@ function NitzanProjectCard({ project }: { project: NitzanProject }) {
             alt={`${project.title} — ${project.subtitle}`}
             fill
             sizes="(max-width: 768px) 80vw, 40vw"
-            className={project.hoverVideo ? "object-cover" : "object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"}
-          />
-        )}
-        {project.hoverVideo && previewing && (
-          <video
-            src={project.hoverVideo}
-            autoPlay
-            muted
-            loop
-            playsInline
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
         )}
       </figure>
