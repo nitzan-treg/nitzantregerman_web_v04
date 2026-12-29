@@ -104,31 +104,21 @@ function NitzanProjectGrid({ projects }: { projects: NitzanProject[] }) {
     };
   }, [projects]);
 
-  const leftCol = projects.filter((_, i) => i % 2 === 0);
-  const rightCol = projects.filter((_, i) => i % 2 === 1);
-
+  // Keep the same reading order on phones and keyboards. Stagger only the right column.
   return (
     <div
       ref={gridRef}
-      className="grid grid-cols-1 gap-x-8 md:grid-cols-2 md:gap-x-10 lg:gap-x-12"
+      className="grid grid-cols-1 gap-y-10 md:grid-cols-2 md:gap-x-10 md:gap-y-14 lg:gap-x-12"
     >
-      {/* Left column */}
-      <div className="flex flex-col gap-10 md:gap-14">
-        {leftCol.map((project) => (
-          <div key={project.slug} data-grid-item>
-            <NitzanProjectCard project={project} />
-          </div>
-        ))}
-      </div>
-
-      {/* Right column — offset down */}
-      <div className="mt-10 flex flex-col gap-10 md:mt-[12vw] md:gap-14">
-        {rightCol.map((project) => (
-          <div key={project.slug} data-grid-item>
-            <NitzanProjectCard project={project} />
-          </div>
-        ))}
-      </div>
+      {projects.map((project) => (
+        <div
+          key={project.slug}
+          data-grid-item
+          className="md:even:relative md:even:top-[12vw] md:even:last:mb-[12vw]"
+        >
+          <NitzanProjectCard project={project} />
+        </div>
+      ))}
     </div>
   );
 }
