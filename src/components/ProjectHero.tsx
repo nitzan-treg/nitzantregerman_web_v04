@@ -7,7 +7,17 @@ import styles from "./ProjectHero.module.css";
 
 // Each release lives under its own immutable asset path. V3 IDs are stable.
 const assets = "/assets/motion/v3-1";
-type Art = { wide: string; small?: string; tint: string; mark?: string };
+type Art = {
+  wide: string;
+  small?: string;
+  tint: string;
+  mark?: string;
+  motion?: {
+    fallbackVideo: string;
+    fps: number;
+    maxPixels: { small: number; wide: number };
+  };
+};
 export const projectArt: Partial<Record<string, Art>> = {
   "showreel-2025": { wide: "11", tint: "#f6c799" }, // Flipbook
   ntlib: { wide: "12", tint: "#a5d9d5" }, // Verdigris
@@ -57,16 +67,75 @@ function load(name: string) {
   return pending;
 }
 
+// A recording is requested only after the live scene is ruled out. The
+// responsive still stays visible until the first frame actually plays.
+function recordedMotion(host: HTMLElement, name: string, size: string) {
+  const video = document.createElement("video");
+  video.muted = video.defaultMuted = true;
+  video.loop = video.playsInline = true;
+  video.preload = "none";
+  video.style.cssText = "display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;opacity:0";
+  video.onplaying = () => { video.style.opacity = "1"; };
+  video.onerror = destroy;
+  host.appendChild(video);
+
+  let visible = false;
+  const observer = window.IntersectionObserver && new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  });
+  function update() {
+    if (!observer) {
+      const rect = (host.parentElement ?? host).getBoundingClientRect();
+      visible = rect.bottom > 0 && rect.top < window.innerHeight;
+    }
+    if (document.hidden || !visible) {
+      video.pause();
+    } else if (video.paused && video.isConnected) {
+      if (!video.src) video.src = `/assets/videos/${name}-${size}.mp4`;
+      void video.play().catch(error => {
+        // Scrolling away while play() is pending interrupts it normally.
+        if (error.name !== "AbortError") destroy();
+      });
+    }
+  }
+
+  if (observer) observer.observe(host);
+  else {
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+  document.addEventListener("visibilitychange", update);
+
+  function destroy() {
+    observer?.disconnect();
+    window.removeEventListener("scroll", update);
+    window.removeEventListener("resize", update);
+    document.removeEventListener("visibilitychange", update);
+    video.onplaying = video.onerror = null;
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    video.remove();
+  }
+  return { destroy };
+}
+
 function MotionLayer({ art }: { art: Art }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const host = ref.current;
     const device = navigator as Navigator & {
-      connection?: { saveData?: boolean };
+      connection?: Partial<EventTarget> & { saveData?: boolean };
       deviceMemory?: number;
     };
-    if (!host || device.connection?.saveData || (device.deviceMemory ?? 4) <= 1 ||
-        !window.WebGL2RenderingContext || !window.ResizeObserver || !window.IntersectionObserver) return;
+    if (!host) return;
+    const motion = art.motion;
+    const memory = device.deviceMemory ?? 4;
+    const canRender = memory > (motion?.fallbackVideo ? 2 : 1) &&
+      window.WebGL2RenderingContext && window.ResizeObserver && window.IntersectionObserver;
+    if (!canRender && !motion?.fallbackVideo) return;
 
     const small = matchMedia("(max-width: 767px)");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -84,34 +153,58 @@ function MotionLayer({ art }: { art: Art }) {
     // and route crossfades. Cancel stale loads on navigation or rotation.
     const update = async () => {
       stop();
-      if (reduced.matches) return;
+      if (reduced.matches || device.connection?.saveData) return;
       const token = generation;
       const name = small.matches ? art.small ?? art.wide : art.wide;
       const id = Number(name);
+      const fallback = () => {
+        if (token !== generation) return;
+        stop();
+        host.replaceChildren();
+        if (motion?.fallbackVideo && !reduced.matches && !device.connection?.saveData) {
+          scene = recordedMotion(host, motion.fallbackVideo, small.matches ? "small" : "wide");
+        }
+      };
+      if (!canRender) return fallback();
       try {
         if (!window.NTMotion) await load("runtime");
         const runtime = window.NTMotion;
-        if (token !== generation || !runtime) return;
+        if (token !== generation || !runtime) return fallback();
         if (!runtime.has(id)) await load(name);
-        if (token !== generation || !runtime.has(id)) return;
-        const limited = small.matches || (device.deviceMemory ?? 4) <= 2;
-        scene = runtime.mount(host, id, {
+        if (token !== generation || !runtime.has(id)) return fallback();
+        const limited = small.matches || memory <= 2;
+        const budget = motion?.maxPixels ?? { small: 360000, wide: 820000 };
+        // The runtime can report a failure synchronously during mount().
+        const onError = () => queueMicrotask(fallback);
+        const live = runtime.mount(host, id, {
           hero: true,
-          maxPixels: limited ? 360000 : 820000,
-          fps: limited ? 30 : 60,
-          onError: () => queueMicrotask(() => {
-            if (token === generation) stop();
-          }),
+          maxPixels: limited ? budget.small : budget.wide,
+          fps: motion?.fps ?? (limited ? 30 : 60),
+          onError,
         });
+        if (motion?.fallbackVideo) host.addEventListener("webglcontextlost", onError, true);
+        scene = {
+          destroy() {
+            host.removeEventListener("webglcontextlost", onError, true);
+            live.destroy();
+          },
+        };
       } catch {
-        // A blocked script or unavailable GPU leaves the project still intact.
-        if (token === generation) host.replaceChildren();
+        fallback();
       }
     };
+    let saving = device.connection?.saveData;
+    const dataChanged = () => {
+      if (saving === device.connection?.saveData) return;
+      saving = device.connection?.saveData;
+      void update();
+    };
+    if (motion) device.connection?.addEventListener?.("change", dataChanged);
     small.addEventListener("change", update);
     reduced.addEventListener("change", update);
     void update();
     return () => {
+      if (motion) device.connection?.removeEventListener?.("change", dataChanged);
       small.removeEventListener("change", update);
       reduced.removeEventListener("change", update);
       stop();

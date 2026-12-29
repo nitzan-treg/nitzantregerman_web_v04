@@ -86,8 +86,30 @@ export const nitzanProfile = {
 };
 
 export const moonshotThumbnail = img("moonshot-orbit.jpg");
+export const magnumThumbnail = "/assets/magnum/cone.webp";
 
 export const nitzanProjects: NitzanProject[] = [
+  {
+    slug: "magnum",
+    title: "Magnum",
+    subtitle: "Tricolore",
+    category: "vfx-commercial",
+    description: [
+      "Screen Productions asked me to tear open a waffle cone for a six-second Magnum commercial. I built a procedural setup to control where the waffle split and how the pieces flew apart.",
+    ],
+    tools: ["Houdini", "Blender"],
+    credits: [
+      { role: "Brand", name: "Magnum" },
+      { role: "Production", name: "Screen Productions" },
+      { role: "Fracture & animation", name: "Nitzan Tregerman" },
+    ],
+    thumbnail: magnumThumbnail,
+    fullFramePreview: vid("magnum-waffle.mp4"),
+    images: [magnumThumbnail, "/assets/magnum/detail.webp"],
+    heroVideo: vid("magnum-tricolore.mp4"),
+    featured: true,
+    sortOrder: -1,
+  },
   {
     slug: "moonshot",
     title: "Moonshot",
