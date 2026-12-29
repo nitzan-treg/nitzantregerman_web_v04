@@ -3,16 +3,22 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Icon, media, trackFrames, useLoop, usePoster } from "./Media";
 
-const names = [
-  "Blender previs", "Launch previs", "Forest study", "Light trail", "Evening light",
-  "Cloud study", "Environment pass", "First composite", "Final render",
+// Tile numbers refer to the original 3 × 3 poster, independent of slide order.
+const studies = [
+  { name: "Blender previs", tile: 0 },
+  { name: "Launch previs", tile: 1 },
+  { name: "Evening light", tile: 4 },
+  { name: "Cloud study", tile: 5 },
+  { name: "Environment pass", tile: 6 },
+  { name: "First composite", tile: 7 },
+  { name: "Final render", tile: 8 },
 ];
-const count = names.length;
+const count = studies.length;
 
 // Shift the boundaries between versions. The road, trees and horizon always
 // stay in film coordinates. The resting layout matches the breakdown slide.
 function edges(selected: number | null) {
-  const thin = selected === null ? .073 : .027;
+  const thin = (selected === null ? .584 : .216) / (count - 1);
   const wide = selected ?? count - 1;
   return Array.from({ length: count + 1 }, (_, i) =>
     i <= wide ? i * thin : 1 - (count - i) * thin);
@@ -47,8 +53,7 @@ function useSkyFrames(selected: number | null) {
     surface.height = small ? 360 : 720;
     const width = surface.width, height = surface.height;
 
-    // The 3 × 3 poster holds all nine views. The video omits the static
-    // middle row, saving a third of the decoded pixels at 60 fps.
+    // The 60 fps video contains only the first and last rows of the poster.
     let paintedStills: number[] | undefined;
     function draw() {
       if (!ctx) return;
@@ -64,17 +69,19 @@ function useSkyFrames(selected: number | null) {
       const cuts = boundaries.current;
       ctx.fillStyle = "#0d0d14";
       for (let i = 0; i < count; i++) {
-        const still = i >= 2 && i < 6;
+        const { tile } = studies[i];
+        const row = Math.floor(tile / 3);
+        const still = row === 1;
         if (still && paintedStills === cuts) continue;
         const x = Math.round(cuts[i] * width);
         const size = Math.round(cuts[i + 1] * width) - x;
-        const left = (i % 3) * width + x;
+        const left = (tile % 3) * width + x;
         if (live && !still) {
-          const top = i < 3 ? 0 : height;
+          const top = row === 0 ? 0 : height;
           ctx.drawImage(element, offsetX + left * scale, offsetY + top * scale,
             size * scale, height * scale, x, 0, size, height);
         } else if (photoScale) {
-          const top = Math.floor(i / 3) * height;
+          const top = row * height;
           ctx.drawImage(photo, left * photoScale, top * photoScale,
             size * photoScale, height * photoScale, x, 0, size, height);
         }
@@ -176,7 +183,7 @@ export default function Skies() {
         </button>
       </div>
       <figcaption>
-        <span><span className="cut-count">0{active + 1}</span>{names[active]}</span>
+        <span><span className="cut-count">0{active + 1}</span>{studies[active].name}</span>
         <div className="cut-steps" role="group" aria-label="Launch site versions"
           onKeyDown={e => {
             const buttons = Array.from(e.currentTarget.querySelectorAll("button"));
@@ -190,7 +197,7 @@ export default function Skies() {
             buttons[index].focus();
             select(index);
           }}>
-          {names.map((name, i) => (
+          {studies.map(({ name }, i) => (
             <button key={name} aria-label={"Version " + (i + 1) + ", " + name} aria-pressed={i === active}
               onClick={() => select(i)} onFocus={() => select(i)}
               onPointerEnter={e => { if (e.pointerType === "mouse") select(i); }} />
