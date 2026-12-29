@@ -105,8 +105,6 @@ html[data-magnum-reading] nav[aria-label="Portfolio navigation"]:not(:focus-with
 .mg-credits dl div { display: grid; align-items: center; grid-template-columns: 40% 1fr; gap: 16px; border-top: 1px solid var(--mg-line); padding-block: 16px; }
 .mg-credits dt { text-transform: uppercase; text-wrap: balance; letter-spacing: .11em; font-weight: 520; font-size: clamp(.72rem, .97vw, .92rem); color: var(--mg-muted); }
 .mg-credits dd { font-size: clamp(1rem, 1.7vw, 1.4rem); font-weight: 340; }
-.mg-credits dd a { display: inline; text-decoration: underline; text-decoration-color: var(--mg-line); text-underline-offset: .22em; text-decoration-thickness: 1px; }
-.mg-credits dd a:is(:hover,:focus-visible) { text-decoration-color: currentColor; }
 
 /* Keep captions and controls visible on narrow screens. */
 @media (max-width: 1279px) {

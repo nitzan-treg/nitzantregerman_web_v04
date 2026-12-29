@@ -87,16 +87,16 @@ export const nitzanProfile = {
 
 export const moonshotThumbnail = img("moonshot-orbit.jpg");
 export const magnumThumbnail = "/assets/magnum/cone.webp";
+export const magnumIntro =
+  "For this six-second Magnum commercial with Screen Productions, I designed and animated the moment the waffle cone tears open. I modeled and fractured the waffle in Houdini, then built a rig in Blender’s Geometry Nodes to control how each piece moved and spun. Shneor Chouraki handled most of the shading and much of the compositing.";
+export const magnumTools = ["Houdini", "Blender", "After Effects"];
 export const magnumCredits = [
-  { role: "Client", name: "MAGNUM" },
   { role: "Agency", name: "McCann Tel-Aviv" },
   { role: "Post-production", name: "Screen Productions" },
-  { role: "Head of production", name: "Dganit Raisman Slutzky", profile: "https://www.linkedin.com/in/dganit-raisman-251b92235/" },
-  { role: "Creative director & VFX supervisor", name: "Shimri Gershonovic", profile: "https://www.linkedin.com/in/shimrig/" },
-  { role: "Post producer", name: "Mia Bahat" },
-  { role: "3D, VFX & animation", name: "שנאור שוראקי" },
-  { role: "Waffle fracture & animation", name: "Nitzan Tregerman" },
-  { role: "Sound design", name: "Barak Shalit", profile: "https://www.linkedin.com/in/barak-shalit-84423a14/" },
+  { role: "Creative director & VFX supervisor", name: "Shimri Gershonovic" },
+  { role: "Modeling, fracture & procedural animation", name: "Nitzan Tregerman" },
+  { role: "Shading, compositing, 3D, VFX & animation", name: "Shneor Chouraki" },
+  { role: "Sound design", name: "Barak Shalit" },
 ];
 
 export const nitzanProjects: NitzanProject[] = [
@@ -105,10 +105,8 @@ export const nitzanProjects: NitzanProject[] = [
     title: "Magnum",
     subtitle: "Tricolore",
     category: "vfx-commercial",
-    description: [
-      "Screen Productions asked me to tear open a waffle cone for a six-second Magnum commercial. I built a procedural setup to control where the waffle split and how the pieces flew apart.",
-    ],
-    tools: ["Houdini", "Blender"],
+    description: [magnumIntro],
+    tools: magnumTools,
     credits: magnumCredits,
     thumbnail: magnumThumbnail,
     fullFramePreview: vid("magnum-waffle.mp4"),

@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { magnumCredits } from "@/data/nitzan-projects";
+import { magnumCredits, magnumIntro, magnumTools } from "@/data/nitzan-projects";
 import ProjectHero from "@/components/ProjectHero";
 import NitzanFooter from "@/app/NitzanFooter";
 import { Chapter, Compare, Icon, Project, Watch } from "./Media";
 
 const art = {
-  wide: "746", tint: "#efe8db",
-  motion: { fallbackVideo: "magnum-746", fps: 30, maxPixels: { small: 510000, wide: 2100000 } },
+  wide: "752", tint: "#efe8db",
+  motion: { fallbackVideo: "magnum-752", fps: 30, maxPixels: { small: 510000, wide: 2100000 } },
 };
 
 function End() {
@@ -16,14 +16,11 @@ function End() {
     <section className="mg-credits mg-column">
       <h2>Credits</h2>
       <dl>
-        {magnumCredits.map(({ role, name, profile }) => <div key={role}>
+        {magnumCredits.map(({ role, name }) => <div key={role}>
           <dt>{role}</dt>
-          <dd>{profile
-            ? <a href={profile} target="_blank" rel="noopener noreferrer">{name}</a>
-            : <bdi>{name}</bdi>}
-          </dd>
+          <dd>{name}</dd>
         </div>)}
-        <div><dt>Tools</dt><dd>Houdini, Blender</dd></div>
+        <div><dt>Tools</dt><dd>{magnumTools.join(", ")}</dd></div>
       </dl>
       <div className="mg-links">
         <Link href="/" scroll={false}><Icon name="back" /> All work</Link>
@@ -42,7 +39,7 @@ export function Film() {
       <Watch />
       <div className="mg-cap mg-caption"><span>Magnum Tricolore</span><span>Screen Productions</span></div>
       <div className="mg-text mg-intro">
-        <p>Screen Productions asked me to tear open a waffle cone for a six-second Magnum commercial. I built a procedural setup to control where the waffle split and how the pieces flew apart.</p>
+        <p>{magnumIntro}</p>
       </div>
     </section>
     <section className="mg-block" id="blender">
