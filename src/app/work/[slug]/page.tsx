@@ -10,7 +10,7 @@ const siteUrl = "https://www.nitzantregerman.com";
 export function generateStaticParams() {
   // These projects have dedicated static routes.
   return nitzanProjects
-    .filter((p) => p.slug !== "moonshot" && p.slug !== "magnum")
+    .filter((p) => p.slug !== "moonshot" && p.slug !== "magnum" && p.slug !== "tapuzina")
     .map((p) => ({ slug: p.slug }));
 }
 

@@ -22,6 +22,7 @@
 
 - [Magnum](https://www.nitzantregerman.com/work/magnum) — Tricolore commercial with Screen Productions, including the waffle cone fracture in Houdini and procedural animation in Blender.
 - [Moonshot](https://www.nitzantregerman.com/work/moonshot) — Delivering Space, an animated film for Moonshot Space, with material studies and shot breakdowns.
+- [Tapuzina](https://www.nitzantregerman.com/work/tapuzina) — Six-second ad for the Israeli orange drink, now in a can: modeled, shaded and animated in Blender.
 - [Showreel 2025](https://www.nitzantregerman.com/work/showreel-2025): Showreel and R&D compilation.
 - [ntLib](https://www.nitzantregerman.com/work/ntlib): Open-source Houdini HDA library for simulating dynamics and procedural generation. GitHub: https://github.com/nitzan-treg
 - [Peres Academy](https://www.nitzantregerman.com/work/peres-academy)

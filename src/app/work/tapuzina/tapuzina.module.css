@@ -1,0 +1,152 @@
+/* ── The film, beside its voice-over ─────────────────────── */
+
+.film {
+  display: grid;
+  gap: 2rem;
+}
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #f2ab2a;
+  aspect-ratio: 9 / 16;
+}
+.frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.controls {
+  position: absolute;
+  inset: auto 14px 14px auto;
+  display: flex;
+  gap: 8px;
+}
+.controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 20px;
+  color: white;
+  background: #1a1208a6;
+  backdrop-filter: blur(10px);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color .25s;
+}
+.controls button:last-child { padding-inline: 13px 16px; }
+.controls button:hover { background: #1a1208; }
+.controls button:focus-visible { outline-color: white; outline-offset: -4px; }
+.controls svg { width: 17px; height: 17px; }
+
+/* Follows the voice. With the film paused it is simply a translation. */
+.script {
+  font-size: clamp(1.5rem, 2.7vw, 2.35rem);
+  font-weight: 300;
+  line-height: 1.34;
+  letter-spacing: -.025em;
+}
+.script span { display: block; transition: color .35s; }
+.script[data-playing] span:not([data-spoken]) { color: #949494; }
+
+@media (min-width: 768px) {
+  .film {
+    grid-template-columns: min(45%, 78svh * 9 / 16) minmax(0, 42rem);
+    gap: clamp(2.25rem, 5.2vw, 6rem);
+    align-items: center;
+  }
+}
+
+/* ── The turn in clay, on its own small set ──────────────── */
+
+.clay {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 2px;
+  color: white;
+  background: #3b3a39;
+}
+/* Film grain. It keeps the dark gradients from banding. */
+.clay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/assets/tapuzina/grain.webp") 0 0 / 180px;
+  pointer-events: none;
+}
+.note, .counter { position: relative; z-index: 1; }
+.note { padding: 1.75rem 1.5rem 0; }
+.note h2 {
+  font-size: clamp(1.45rem, 2.1vw, 2.1rem);
+  font-weight: 300;
+  line-height: 1.28;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.note p { margin-top: .85rem; color: #ffffffb8; font-size: clamp(.95rem, 1.2vw, 1.2rem); font-weight: 300; line-height: 1.5; text-wrap: pretty; }
+
+/* This box is 1080 × 1240 pixels of the film. The empty set behind it is measured in the same pixels,
+   so the horizon always lines up. */
+.product { position: relative; aspect-ratio: 1080 / 1240; width: 100%; }
+.product :is(div, img, video) { position: absolute; max-width: none; pointer-events: none; }
+.set {
+  z-index: -1;
+  inset: -108.0645% auto auto -398.148%;
+  width: 896.296%;
+  height: 250%;
+}
+/* The video and its first picture are 1980 × 1540, because the cans light the floor around them. On the left
+   and at the top they melt into the empty set, slowly, because a video and a picture are not the same gray in
+   every browser. They do it together: Firefox and Safari round every faded layer a little, and two of them
+   show as a line. On the other sides the card cuts them off. */
+.turn {
+  inset: -24.1936% auto auto -50%;
+  width: 183.3334%;
+  height: 124.1936%;
+  --fade-x: linear-gradient(to right, transparent, #000 22%);
+  --fade-y: linear-gradient(transparent, #000 22%);
+  -webkit-mask-image: var(--fade-x), var(--fade-y);
+  mask-image: var(--fade-x), var(--fade-y);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.turn > * { inset: 0; width: 100%; height: 100%; }
+.turn > video { opacity: 0; transition: opacity .3s; }
+
+/* The frame of the film it is on, as in a 3D program. It is also the pause button. */
+.counter {
+  position: absolute;
+  inset: auto .5rem .4rem auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding-inline: 10px;
+  color: #ffffffb8;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: color .25s;
+}
+.counter:hover { color: white; }
+.counter:focus-visible { outline-color: white; outline-offset: -4px; }
+.counter svg { width: 12px; height: 12px; }
+.counter span { min-width: 3ch; text-align: left; }
+
+@media (min-width: 768px) {
+  .clay {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    height: clamp(330px, 28vw, 500px);
+  }
+  .note { padding: 0 0 0 clamp(1.75rem, 5vw, 7rem); max-width: 34rem; }
+  .product { width: auto; height: 100%; margin-right: clamp(1rem, 6vw, 8.5rem); }
+}

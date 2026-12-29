@@ -140,6 +140,28 @@ export const nitzanProjects: NitzanProject[] = [
     sortOrder: 0,
   },
   {
+    slug: "tapuzina",
+    title: "Tapuzina",
+    subtitle: "Now in a can",
+    category: "vfx-commercial",
+    description: [
+      "A six-second ad announcing that Tapuzina, the Israeli orange drink, now comes in a can. I did all the 3D animation at Screen Productions.",
+    ],
+    tools: ["Blender", "After Effects"],
+    credits: [
+      { role: "Agency", name: "McCann" },
+      { role: "Post-Production", name: "Screen Productions" },
+      { role: "Creative Director", name: "Shimri Gershonovic" },
+      { role: "3D Animation", name: "Nitzan Tregerman" },
+    ],
+    thumbnail: "/assets/tapuzina/cans.jpg",
+    fullFramePreview: vid("tapuzina-turn.mp4"),
+    images: ["/assets/tapuzina/cans.jpg"],
+    heroVideo: vid("tapuzina-film.mp4"),
+    featured: true,
+    sortOrder: 0.5,
+  },
+  {
     slug: "showreel-2025",
     title: "Showreel 2025",
     subtitle: "Showreel & R&D compilation",
