@@ -85,6 +85,28 @@ export const nitzanProfile = {
 
 export const nitzanProjects: NitzanProject[] = [
   {
+    slug: "moonshot",
+    title: "Moonshot",
+    subtitle: "Delivering Space",
+    category: "vfx-commercial",
+    description: [
+      "Moonshot Space wanted to show how their electromagnetic launcher, MAGNETAR, could send a small spacecraft called ION to refuel a satellite in orbit.",
+    ],
+    tools: ["Blender", "Houdini", "Seedance", "After Effects", "Premiere Pro"],
+    credits: [
+      { role: "Client", name: "Moonshot Space" },
+      { role: "Producer", name: "Nitzan Tregerman" },
+      { role: "3D & animation", name: "Nitzan Tregerman, Yonatan Bary" },
+      { role: "Sound", name: "Roy Zilbersher" },
+    ],
+    thumbnail: img("moonshot-poster.webp"),
+    thumbnailVideo: vid("moonshot-preview.mp4"),
+    images: ["/assets/moonshot/horizon.jpg"],
+    heroVideo: vid("moonshot-delivering-space.mp4"),
+    featured: true,
+    sortOrder: 0,
+  },
+  {
     slug: "showreel-2025",
     title: "Showreel 2025",
     subtitle: "Showreel & R&D compilation",

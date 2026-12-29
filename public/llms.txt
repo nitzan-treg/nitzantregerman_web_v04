@@ -20,6 +20,7 @@
 
 ## Notable projects
 
+- [Moonshot](https://www.nitzantregerman.com/work/moonshot) — Delivering Space, an animated film for Moonshot Space, with material studies and shot breakdowns.
 - [Showreel 2025](https://www.nitzantregerman.com/work/showreel-2025): Showreel and R&D compilation.
 - [ntLib](https://www.nitzantregerman.com/work/ntlib): Open-source Houdini HDA library for simulating dynamics and procedural generation. GitHub: https://github.com/nitzan-treg
 - [Peres Academy](https://www.nitzantregerman.com/work/peres-academy)

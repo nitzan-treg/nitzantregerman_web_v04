@@ -8,7 +8,8 @@ const siteUrl = "https://www.nitzantregerman.com";
 /* ── Static params for all project slugs ──────────────── */
 
 export function generateStaticParams() {
-  return nitzanProjects.map((p) => ({ slug: p.slug }));
+  // Moonshot has a dedicated static route with its own interactive studies.
+  return nitzanProjects.filter((p) => p.slug !== "moonshot").map((p) => ({ slug: p.slug }));
 }
 
 function projectDescription(p: NitzanProject): string {

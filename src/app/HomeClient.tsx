@@ -26,6 +26,7 @@ function NitzanProjectCard({ project }: { project: NitzanProject }) {
         {project.thumbnailVideo ? (
           <video
             src={project.thumbnailVideo}
+            poster={project.thumbnail}
             autoPlay
             muted
             loop
