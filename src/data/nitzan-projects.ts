@@ -20,6 +20,8 @@ export type NitzanProject = {
   thumbnail: string;
   /** Looping video used as card thumbnail on homepage (replaces static image) */
   thumbnailVideo?: string;
+  /** Optional preview over the still on hover or keyboard focus. */
+  hoverVideo?: string;
   images: string[];
   /** Main playable video with controls (top of project page) */
   heroVideo?: string;
@@ -83,6 +85,8 @@ export const nitzanProfile = {
   showreelTease: vid("showreel-tease.mp4"),
 };
 
+export const moonshotThumbnail = img("moonshot-orbit.jpg");
+
 export const nitzanProjects: NitzanProject[] = [
   {
     slug: "moonshot",
@@ -99,8 +103,8 @@ export const nitzanProjects: NitzanProject[] = [
       { role: "3D & animation", name: "Nitzan Tregerman, Yonatan Bary" },
       { role: "Sound", name: "Roy Zilbersher" },
     ],
-    thumbnail: img("moonshot-poster.webp"),
-    thumbnailVideo: vid("moonshot-preview.mp4"),
+    thumbnail: moonshotThumbnail,
+    hoverVideo: vid("moonshot-preview.mp4"),
     images: ["/assets/moonshot/horizon.jpg"],
     heroVideo: vid("moonshot-delivering-space.mp4"),
     featured: true,

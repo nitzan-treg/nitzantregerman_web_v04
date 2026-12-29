@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { moonshotThumbnail } from "@/data/nitzan-projects";
 import Moonshot from "./Moonshot";
 import "./moonshot.css";
 
 const siteUrl = "https://www.nitzantregerman.com";
 const url = siteUrl + "/work/moonshot";
-const image = siteUrl + "/assets/moonshot/horizon.jpg";
+const image = siteUrl + moonshotThumbnail;
 const title = "Moonshot — Delivering Space";
 const socialTitle = title + " — Nitzan Tregerman";
 const description = "An animated film for Moonshot Space following ION from the MAGNETAR launcher to a satellite waiting for fuel in orbit.";
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
     url,
     title: socialTitle,
     description,
-    images: [{ url: image, width: 1920, height: 1080, alt: "The flight of ION over Earth in Delivering Space" }],
+    images: [{ url: image, width: 1920, height: 1080, alt: "ION above the coastline and the curve of Earth in Delivering Space" }],
   },
   twitter: {
     card: "summary_large_image",
