@@ -101,6 +101,28 @@ export const magnumCredits = [
 
 export const nitzanProjects: NitzanProject[] = [
   {
+    slug: "kaluza",
+    title: "Kaluza",
+    subtitle: "Rebrand film",
+    category: "vfx-commercial",
+    description: [
+      "I worked with Mummu on Kaluza’s rebrand film. They handled creative direction and sound. I created the visuals, from the initial concept and storyboards to the final comp.",
+    ],
+    tools: ["Houdini", "Solaris", "Karma XPU", "After Effects"],
+    credits: [
+      { role: "Brand", name: "Kaluza" },
+      { role: "Sole artist", name: "Nitzan Tregerman" },
+      { role: "Work", name: "Concept, storyboards, 3D production & compositing" },
+      { role: "Creative direction & sound", name: "Mummu" },
+    ],
+    thumbnail: "/assets/kaluza/edge.webp",
+    fullFramePreview: vid("kaluza-card.mp4"),
+    images: ["/assets/kaluza/edge.webp", "/assets/kaluza/pleat.webp"],
+    heroVideo: vid("kaluza-film.mp4"),
+    featured: true,
+    sortOrder: -2,
+  },
+  {
     slug: "magnum",
     title: "Magnum",
     subtitle: "Tricolore",

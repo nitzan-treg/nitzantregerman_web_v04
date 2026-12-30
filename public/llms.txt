@@ -20,6 +20,7 @@
 
 ## Notable projects
 
+- [Kaluza](https://www.nitzantregerman.com/work/kaluza) — Rebrand film with Mummu, including Houdini particle simulations, glass shading and rendering in Karma XPU.
 - [Magnum](https://www.nitzantregerman.com/work/magnum) — Tricolore commercial with Screen Productions, including the waffle cone fracture in Houdini and procedural animation in Blender.
 - [Moonshot](https://www.nitzantregerman.com/work/moonshot) — Delivering Space, an animated film for Moonshot Space, with material studies and shot breakdowns.
 - [Tapuzina](https://www.nitzantregerman.com/work/tapuzina) — Six-second ad for the Israeli orange drink, now in a can: modeled, shaded and animated in Blender.
