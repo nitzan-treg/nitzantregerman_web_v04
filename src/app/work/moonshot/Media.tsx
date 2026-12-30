@@ -9,6 +9,18 @@ export const media = (name: string) => name.endsWith(".mp4")
   ? "/assets/videos/moonshot-" + name.replaceAll("/", "-")
   : "/assets/moonshot/" + name;
 
+// Let the browser choose one source before playback. The full-size file is
+// also a fallback if the smaller rendition cannot be loaded.
+const phone = "(max-width: 850px)";
+export function MovieSources({ name }: { name: string }) {
+  return (
+    <>
+      <source media={phone} src={media(name + "-mobile.mp4")} type="video/mp4" />
+      <source src={media(name + ".mp4")} type="video/mp4" />
+    </>
+  );
+}
+
 // Video preload="none" still fetches every poster on the page. Give the
 // opening image priority and defer the rest until just before they enter.
 export function usePoster(ref: RefObject<HTMLElement | null>, src: string, eager = false) {
@@ -139,9 +151,11 @@ function Player({ close }: { close: () => void }) {
     <Overlay label="Delivering Space, full film" close={close}>
       <div className="ms-player">
         <div className="ms-player-heading"><span>Moonshot / Delivering Space</span><span>02:13</span></div>
-        <video ref={ref} controls playsInline aria-label="Delivering Space" poster={media("horizon.jpg")}
-          src={media("delivering-space.mp4")}
-          onTimeUpdate={({ currentTarget }) => setCurrent(currentTarget.currentTime)} />
+        <video ref={ref} controls playsInline aria-label="Delivering Space"
+          poster={media(matchMedia(phone).matches ? "horizon-mobile.webp" : "horizon.jpg")}
+          onTimeUpdate={({ currentTarget }) => setCurrent(currentTarget.currentTime)}>
+          <MovieSources name="delivering-space" />
+        </video>
         <div className="ms-chapters" role="group" aria-label="Jump to a scene">
           {chapters.map(([t, title], i) => (
             <button key={title} aria-current={current >= t && current < (chapters[i + 1]?.[0] ?? Infinity) ? "true" : undefined}
@@ -166,7 +180,11 @@ export function FilmButton() {
           e.currentTarget.focus({ preventScroll: true });
           setOpen(true);
         }}>
-        <Still src="horizon.jpg" alt="" eager />
+        <picture>
+          <source media={phone} srcSet={media("horizon-mobile.webp")} />
+          <Image src={media("horizon.jpg")} alt="" width={1920} height={1080}
+            loading="eager" fetchPriority="high" unoptimized className="ms-still" />
+        </picture>
         <span className="ms-play-label">
           <span className="ms-round"><Icon name="play" /></span>
           Delivering Space
@@ -190,11 +208,12 @@ export function useLoop(ref: RefObject<HTMLVideoElement | null>, name: string) {
         void video.play().catch(() => {});
       } else video.pause();
     };
+    // The wipe and launch videos are oversized inside their visible frames.
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting && entry.intersectionRatio > 0;
+      visible = entry.isIntersecting && entry.intersectionRatio >= 0.05;
       update();
-    }, { threshold: [0, 0.05] });
-    observer.observe(video);
+    }, { threshold: 0.05 });
+    observer.observe(video.closest(".ms-loop, .ms-wipe") ?? video);
     const pause = () => {
       // Some WebKit decoders pause when the native loop seeks back to zero.
       if (video.loop && video.seeking && video.currentTime < .1) update();
@@ -223,8 +242,9 @@ export function Loop({ name, label, videoRef }: {
   const poster = usePoster(ref, name.replace(/^shots\//, "frame/") + ".webp");
   return (
     <div className="ms-loop">
-      <video key={name} ref={ref} muted playsInline loop preload="none"
-        aria-label={label} poster={poster} src={media(name + ".mp4")} />
+      <video key={name} ref={ref} muted playsInline loop preload="none" aria-label={label} poster={poster}>
+        {name.startsWith("studio/") ? <source src={media(name + ".mp4")} type="video/mp4" /> : <MovieSources name={name} />}
+      </video>
     </div>
   );
 }

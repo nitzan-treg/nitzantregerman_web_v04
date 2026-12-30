@@ -33,7 +33,7 @@ function useSkyFrames(selected: number | null) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const boundaries = useRef(edges(null));
   const moveTo = useRef<(index: number | null) => void>(() => {});
-  const poster = usePoster(video, asset + ".webp");
+  const poster = usePoster(canvas, asset.replace("versions", "studies") + ".webp");
   const src = poster ? media(asset + ".mp4") : undefined;
   useLoop(video, src ?? "");
 
@@ -46,6 +46,7 @@ function useSkyFrames(selected: number | null) {
     const photo = new Image();
     let raf = 0;
     let failed = false;
+    let posterReady = false;
     // Match the decoded tile so phones don't upscale and then downsample
     // the entire frame on every paint.
     const small = asset.endsWith("-small");
@@ -56,7 +57,8 @@ function useSkyFrames(selected: number | null) {
     // The 60 fps video contains only the first and last rows of the poster.
     let paintedStills: number[] | undefined;
     function draw() {
-      if (!ctx) return;
+      // Two strips always come from the poster. Don't paint a partial frame.
+      if (!ctx || !posterReady) return;
       const live = !failed && element.readyState >= 2 && element.videoWidth > 0 &&
         (element.currentTime > 0 || !element.paused);
       if (!live && !photo.naturalWidth) return;
@@ -102,7 +104,11 @@ function useSkyFrames(selected: number | null) {
       }
       raf = requestAnimationFrame(tick);
     };
-    photo.onload = draw;
+    photo.onload = () => { posterReady = true; draw(); };
+    photo.onerror = () => {
+      photo.onerror = null;
+      photo.src = media(asset + ".webp");
+    };
     photo.src = poster;
     // While the strip boundaries animate, tick already draws the latest frame.
     const stop = trackFrames(element, () => { if (!raf) draw(); });
@@ -111,6 +117,7 @@ function useSkyFrames(selected: number | null) {
     draw();
     return () => {
       photo.onload = null;
+      photo.onerror = null;
       element.removeEventListener("error", fallback);
       cancelAnimationFrame(raf);
       stop();

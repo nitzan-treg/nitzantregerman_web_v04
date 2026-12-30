@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
+import Image from "next/image";
 import FadeIn from "@/components/animation/FadeIn";
 import { Icon, Loop, media, Overlay, Still } from "./Media";
 
@@ -24,7 +25,6 @@ type View = { current: Selection; incoming?: Selection };
 function choose(view: View, index: number): View {
   if (index === view.incoming?.index) return view;
   if (index === view.current.index) return { current: view.current };
-  if (!studies[index].motion) return { current: { index } };
   return { current: view.current, incoming: { index } };
 }
 
@@ -51,9 +51,23 @@ function StudioTile({ index, open }: {
   );
 }
 
-function StudioClip({ selection, incoming, reveal }: {
+type ViewerItem = {
   selection: Selection; incoming: boolean; reveal: (selection: Selection) => void;
-}) {
+};
+
+function StudioPhoto({ selection, incoming, reveal }: ViewerItem) {
+  const { id, alt } = studies[selection.index];
+  const [fallback, setFallback] = useState(false);
+  const src = fallback ? "thumbs/studio-" + id : "studio/" + id;
+  return (
+    <Image className="ms-still" src={media(src + ".webp")} alt={alt} inert={incoming}
+      width={1600} height={900} unoptimized loading="eager"
+      onLoad={() => reveal(selection)}
+      onError={() => { if (fallback) reveal(selection); else setFallback(true); }} />
+  );
+}
+
+function StudioClip({ selection, incoming, reveal }: ViewerItem) {
   const { id, motion } = studies[selection.index];
   const { preview } = selection;
   const ref = useRef<HTMLVideoElement>(null);
@@ -172,15 +186,14 @@ function StudioViewer({ initial, close }: { initial: Selection; close: () => voi
         <figcaption aria-live="polite" aria-atomic="true">{study.title}</figcaption>
         {[current, incoming].map(item => {
           if (!item) return null;
-          const { id, motion, alt } = studies[item.index];
-          return motion ? (
-            <StudioClip key={id} selection={item} incoming={item === incoming} reveal={reveal} />
-          ) : <Still key={id} src={"studio/" + id + ".webp"} alt={alt} eager />;
+          const { id, motion } = studies[item.index];
+          const Item = motion ? StudioClip : StudioPhoto;
+          return <Item key={id} selection={item} incoming={item === incoming} reveal={reveal} />;
         })}
         <div className="studio-strip" role="group" aria-label="Select a study">
           {studies.map((item, i) => (
             <button key={item.id} aria-label={item.title} aria-pressed={selected === i} onClick={() => setView(view => choose(view, i))}>
-              <Still src={"studio/" + item.id + ".webp"} alt="" eager />
+              <Still src={"thumbs/studio-" + item.id + ".webp"} alt="" eager />
             </button>
           ))}
         </div>

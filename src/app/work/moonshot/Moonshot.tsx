@@ -109,7 +109,7 @@ function FieldStudies() {
       <div className="cut-stills" role="group" aria-label="Field experiments">
         {experiments.map(([name, title], i) => (
           <button key={name} onClick={() => select(i)} aria-pressed={i === selected}>
-            <Still src={name + ".webp"} alt="" />
+            <Still src={"thumbs/" + name.replace("/", "-") + ".webp"} alt="" />
             <span>{title}</span>
           </button>
         ))}

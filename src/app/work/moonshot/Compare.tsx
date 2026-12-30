@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Icon, media, trackFrames, useLoop, usePoster } from "./Media";
+import { Icon, MovieSources, trackFrames, useLoop, usePoster } from "./Media";
 
 const shots = {
   site: "MAGNETAR",
@@ -38,8 +38,9 @@ function Wipe({ shot }: { shot: Shot }) {
   return (
     <>
       <div className="ms-wipe">
-        <video ref={ref} src={media(name + ".mp4")} aria-hidden="true" poster={poster}
-          muted playsInline loop preload="none" />
+        <video ref={ref} aria-hidden="true" poster={poster} muted playsInline loop preload="none">
+          <MovieSources name={name} />
+        </video>
         <canvas ref={canvas} width="1280" height="720" aria-hidden="true" style={{
           clipPath: "inset(0 " + (100 - split) + "% 0 0)",
           backgroundImage: poster ? 'url("' + poster + '")' : undefined,
