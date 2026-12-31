@@ -100,8 +100,8 @@ export default function KaluzaPage() {
           <div className={styles.featureText}>
             <h2>Light through glass</h2>
             <p>
-              We split the palette across four lights. To get more blue along one
-              edge, we could move that light without touching the shader.
+              We split the color palette across four lights. To get more blue along
+              one edge, we could move that light without touching the shader.
             </p>
           </div>
           <figure>
@@ -117,7 +117,7 @@ export default function KaluzaPage() {
               glass evolves as energy moves through it.
             </p>
           </div>
-          <div className={styles.researchFilms} id="chronology">
+          <div className={styles.filmGrid} id="chronology">
             <Film name="research" />
             <div className={styles.pair} id="experiments">
               <Film study="waves" />
@@ -133,9 +133,9 @@ export default function KaluzaPage() {
           <div className={styles.copy}>
             <h2>The golden ratio</h2>
             <p>
-              The golden ratio had to be a big part of the film, so I wrote a VEX
-              function to build the shell. Every quarter turn, it multiplied the
-              spiral’s radius by 1.618.
+              The golden ratio was central to our design system. I wrote a VEX
+              function to build the 3D mesh with a rotation factor of 1.618 per
+              meter.
             </p>
           </div>
           <div className={styles.pair}>
@@ -146,47 +146,22 @@ export default function KaluzaPage() {
           </div>
         </section>
 
-        <section className={styles.wide} id="folding">
+        <section className={styles.wide} id="flock">
           <div className={styles.copy}>
-            <h2 id="process-films">Folding glass</h2>
-            <p>
-              Most of the work here comes from two Houdini nodes, Bend and Twist.
-              I animated the bend from 180° to 1° and the twist from 470° to zero.
-            </p>
-          </div>
-          <div className={styles.pair}>
-            <Film study="fold" />
-            <figure>
-              <Loop name="emerging" poster="seed" label="the glass shell unfolding" />
-            </figure>
-          </div>
-        </section>
-
-        <section className={styles.wide} id="multiplication">
-          <div className={styles.copy}>
-            <h2>From four discs to 70,049 points</h2>
+            <h2 id="process-films">Directing a flock</h2>
             <p>
               I built a system that duplicated the particles every other frame.
               We could control how fast the simulation grew by adjusting how many
               copies we kept.
             </p>
           </div>
-          <div className={styles.pair}>
-            <Film study="multiplication" />
-            <Film study="currents" />
+          <div className={styles.filmGrid}>
+            <div className={styles.pair} id="multiplication">
+              <Film study="multiplication" />
+              <Film study="currents" />
+            </div>
+            <Film study="flock" />
           </div>
-        </section>
-
-        <section className={`${styles.wide} ${styles.feature} ${styles.flock}`} id="flock">
-          <div className={styles.featureText}>
-            <h2>Directing a flock</h2>
-            <p>
-              These are a few tests I did in Houdini to get the particles moving
-              as a flock. I wanted the group to turn together while individual
-              pucks could still overtake each other.
-            </p>
-          </div>
-          <Film study="flock" />
         </section>
 
         <div className={styles.wide}>

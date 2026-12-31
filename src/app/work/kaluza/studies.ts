@@ -9,10 +9,6 @@ export const studies = [
     description: "A turning prism splits white light into colour. A spiral of repeating facets carries the colour across the frame.",
   },
   {
-    id: "fold", title: "folding glass",
-    description: "A folded shell opens into a flat disc. A moving highlight traces the same fold in glass.",
-  },
-  {
     id: "multiplication", title: "multiplication",
     description: "Four hand-animated discs divide. After frame 50, a particle simulation takes over and grows to 70,049 points.",
   },

@@ -116,8 +116,8 @@ html:has(.dialog[open]) { overflow: hidden; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .pair .film { align-self: start; }
 .copy h2 { scroll-margin-top: 110px; }
-.researchFilms { display: grid; gap: 14px; scroll-margin-top: 110px; }
-.researchFilms > .pair { scroll-margin-top: 110px; }
+.filmGrid { display: grid; gap: 14px; scroll-margin-top: 110px; }
+.filmGrid > .pair { scroll-margin-top: 110px; }
 .feature {
   margin-top: var(--space);
   display: grid;
@@ -126,10 +126,6 @@ html:has(.dialog[open]) { overflow: hidden; }
   gap: clamp(36px, 5vw, 96px);
 }
 .featureText p { margin-top: 1em; font-size: clamp(17px, 1.25vw, 22px); }
-@media (min-width: 1101px) {
-  .flock { grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); }
-  .flock .film { grid-column: 1; grid-row: 1; }
-}
 .band {
   --dim: #b1b8b3;
   background: #101412;
