@@ -214,19 +214,6 @@ html[data-ms-reading] nav[aria-label="Portfolio navigation"].mix-blend-differenc
 .ms-cut .ms-copy p + p { margin-top: .95em; }
 .ms-cut .edition-trio { margin-top: 0; }
 .cut-field h2 { margin-bottom: .95em; }
-.cut-stills {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(8px, 1.6vw, 24px); margin-top: clamp(16px, 2vw, 28px);
-}
-.cut-stills button {
-  display: flex; align-items: center; gap: clamp(12px, 1.2vw, 20px);
-  padding-top: 14px; border-top: 1px solid #46464d; text-align: left;
-  color: #bebec5; font-weight: 390; font-size: clamp(.98rem, 1.18vw, 1.3rem);
-}
-.cut-stills button[aria-pressed=true] { color: #fff; border-color: currentColor; }
-.cut-stills button:hover { color: #fff; }
-.ms .cut-stills img { width: 44%; opacity: .65; transition: opacity .2s; }
-.cut-stills button:is(:hover, [aria-pressed=true]) img { opacity: 1; }
 
 /* One discreet chapter rail at every breakpoint, immediately above the wipe. */
 .cut-shots {
@@ -353,15 +340,11 @@ html[data-ms-reading] nav[aria-label="Portfolio navigation"].mix-blend-differenc
 }
 
 @media (max-width: 960px) {
-  .cut-stills button { flex-direction: column; gap: 8px; font-size: .88rem; padding-top: 8px; }
-  .ms .cut-stills img { width: 100%; }
   .cut-shots button { padding-bottom: 10px; }
 }
 @media (max-width: 600px) {
   .cut-shots { grid-template-columns: 1.25fr repeat(3, 1fr); }
   .cut-shots button { font-size: clamp(.68rem,3.15vw,.94rem); }
-  .cut-stills { gap: 6px; }
-  .cut-stills button { font-size: clamp(.675rem, 3.1vw, .9rem); }
   .cut-sky figcaption { align-items: start; gap: 0; flex-direction: column; margin-top: 16px; }
   .cut-steps { width: calc(100% + 6px); margin: 0 -3px; }
   .ms-cut .cut-scenes { padding-bottom: 12px; }

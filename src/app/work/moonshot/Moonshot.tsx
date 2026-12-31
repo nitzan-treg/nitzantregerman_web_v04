@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
 import ProjectHero from "@/components/ProjectHero";
 import FadeIn from "@/components/animation/FadeIn";
@@ -92,32 +92,6 @@ function FilmOpening() {
   );
 }
 
-const experiments = [
-  ["deck/research", "Magnetism", "Sketches and Houdini tests for the magnetic field"],
-  ["deck/field", "Cutaway", "Field lines inside the launcher, from simulation to render"],
-  ["deck/plasma", "Plasma", "A grid of violet plasma tests"],
-  ["launch", "Ascent", "The completed launch over Earth"],
-];
-
-function FieldStudies() {
-  const [selected, select] = useState(0);
-  const [clip, , alt] = experiments[selected];
-  return (
-    <div className="cut-field">
-      <h2>Field studies</h2>
-      <Loop key={clip} name={clip} label={alt} />
-      <div className="cut-stills" role="group" aria-label="Field experiments">
-        {experiments.map(([name, title], i) => (
-          <button key={name} onClick={() => select(i)} aria-pressed={i === selected}>
-            <Still src={"thumbs/" + name.replace("/", "-") + ".webp"} alt="" />
-            <span>{title}</span>
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export default function Moonshot() {
   useReadingNav();
   return (
@@ -138,7 +112,10 @@ export default function Moonshot() {
       </section>
 
       <section className="ms-dark ms-space">
-        <FadeIn className="ms-medium"><FieldStudies /></FadeIn>
+        <FadeIn className="ms-medium cut-field">
+          <h2>Field studies</h2>
+          <Loop name="deck/research" label="Magnetism — sketches and Houdini tests for the magnetic field" />
+        </FadeIn>
       </section>
 
       <section className="ms-space">
