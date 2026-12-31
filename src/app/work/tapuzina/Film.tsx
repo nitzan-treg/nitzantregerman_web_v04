@@ -47,10 +47,12 @@ export default function Film({ children }: { children: ReactNode }) {
       <FadeIn className={styles.frame}>
         <video
           ref={ref} muted loop playsInline preload="metadata"
-          src="/assets/videos/tapuzina-film.mp4" poster="/assets/tapuzina/film.webp" width={1080} height={1920}
+          poster="/assets/tapuzina/film.webp" width={1080} height={1920}
           aria-label="The Tapuzina ad. A bottle of orange drink spins into a can, then grape and lemon-mint cans slide out from behind it."
           onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
-        />
+        >
+          <source src="/assets/videos/tapuzina-film.mp4" type="video/mp4" />
+        </video>
         <div className={styles.controls}>
           <button type="button" aria-label={playing ? "Pause the film" : "Play the film"} onClick={() => setIntent(!playing)}>
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">

@@ -118,7 +118,8 @@ function StudioClip({ selection, incoming, reveal }: ViewerItem) {
     };
     clip.addEventListener("playing", ready);
     clip.addEventListener("seeked", ready);
-    clip.addEventListener("error", showStill);
+    // A loading error is reported on the <source> inside the video.
+    clip.addEventListener("error", showStill, true);
     reduced.addEventListener("change", stop);
     if (reduced.matches || selection.paused) showStill();
     else void clip.play().catch(showStill);
@@ -127,7 +128,7 @@ function StudioClip({ selection, incoming, reveal }: ViewerItem) {
       if (frame !== undefined) clip.cancelVideoFrameCallback(frame);
       clip.removeEventListener("playing", ready);
       clip.removeEventListener("seeked", ready);
-      clip.removeEventListener("error", showStill);
+      clip.removeEventListener("error", showStill, true);
       reduced.removeEventListener("change", stop);
       clip.pause();
     };
@@ -149,10 +150,12 @@ function StudioClip({ selection, incoming, reveal }: ViewerItem) {
   return (
     <button type="button" className="studio-media" onClick={toggle} inert={incoming}
       aria-label={(playing ? "Pause " : "Play ") + motion}>
-      <video ref={ref} src={media("studio/" + id + ".mp4")} aria-hidden="true"
+      <video ref={ref} aria-hidden="true"
         poster={poster} muted playsInline loop preload="none"
         onLoadedMetadata={event => { if (preview) event.currentTarget.currentTime = preview.currentTime; }}
-        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>
+        <source src={media("studio/" + id + ".mp4")} type="video/mp4" />
+      </video>
       {preview && phase === "loading" && <canvas ref={snapshot} aria-hidden="true" />}
     </button>
   );

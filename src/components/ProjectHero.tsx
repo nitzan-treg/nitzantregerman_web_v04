@@ -71,6 +71,9 @@ function load(name: string) {
 // responsive still stays visible until the first frame actually plays.
 function recordedMotion(host: HTMLElement, name: string, size: string) {
   const video = document.createElement("video");
+  const source = document.createElement("source");
+  source.type = "video/mp4";
+  source.onerror = destroy;
   video.muted = video.defaultMuted = true;
   video.loop = video.playsInline = true;
   video.preload = "none";
@@ -92,7 +95,10 @@ function recordedMotion(host: HTMLElement, name: string, size: string) {
     if (document.hidden || !visible) {
       video.pause();
     } else if (video.paused && video.isConnected) {
-      if (!video.src) video.src = `/assets/videos/${name}-${size}.mp4`;
+      if (!source.src) {
+        source.src = `/assets/videos/${name}-${size}.mp4`;
+        video.appendChild(source);
+      }
       void video.play().catch(error => {
         // Scrolling away while play() is pending interrupts it normally.
         if (error.name !== "AbortError") destroy();
@@ -113,9 +119,9 @@ function recordedMotion(host: HTMLElement, name: string, size: string) {
     window.removeEventListener("scroll", update);
     window.removeEventListener("resize", update);
     document.removeEventListener("visibilitychange", update);
-    video.onplaying = video.onerror = null;
+    video.onplaying = video.onerror = source.onerror = null;
     video.pause();
-    video.removeAttribute("src");
+    source.remove();
     video.load();
     video.remove();
   }

@@ -222,6 +222,8 @@ export function useLoop(ref: RefObject<HTMLVideoElement | null>, name: string) {
     motion.addEventListener("change", update);
     document.addEventListener("visibilitychange", update);
     document.addEventListener("moonshot:overlay", update);
+    // An iPhone in Low Power Mode only starts a video during a tap.
+    document.addEventListener("touchend", update);
     return () => {
       observer.disconnect();
       video.removeEventListener("pause", pause);
@@ -229,6 +231,7 @@ export function useLoop(ref: RefObject<HTMLVideoElement | null>, name: string) {
       motion.removeEventListener("change", update);
       document.removeEventListener("visibilitychange", update);
       document.removeEventListener("moonshot:overlay", update);
+      document.removeEventListener("touchend", update);
     };
   }, [ref, name]);
 }

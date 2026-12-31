@@ -86,9 +86,11 @@ function Lightbox({ item, close }: { item: FilmInfo; close: () => void }) {
         }}
       >
         <video
-          ref={movie} playsInline src={media(item.file)} poster={media(item.poster)}
+          ref={movie} playsInline poster={media(item.poster)}
           onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
-        />
+        >
+          <source src={media(item.file)} type="video/mp4" />
+        </video>
       </button>
       <p id="film-description" hidden>
         {item.description} Press Space to pause or resume, the left or right arrow to seek,
@@ -219,8 +221,9 @@ export function Film({ name = "kaluza", study }: { name?: keyof typeof films; st
     >
       <Image unoptimized preload={!study && name === "kaluza"} src={media(film.poster)} alt="" width={1920} height={1080} />
       <video ref={ref} aria-hidden="true" muted loop playsInline preload="none"
-        src={media("previews/" + film.file)}
-        onPlaying={() => setStarted(true)} />
+        onPlaying={() => setStarted(true)}>
+        <source src={media("previews/" + film.file)} type="video/mp4" />
+      </video>
     </button>
   );
 }
@@ -233,8 +236,10 @@ export function Loop({ name, poster, label }: { name: string; poster: string; la
   return (
     <button type="button" className={styles.loop} aria-label={(playing ? "Pause " : "Play ") + label} onClick={toggle}>
       <video ref={ref} muted loop playsInline preload="none"
-        poster={media(poster + ".webp")} src={media(name + ".mp4")}
-        onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+        poster={media(poster + ".webp")}
+        onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}>
+        <source src={media(name + ".mp4")} type="video/mp4" />
+      </video>
     </button>
   );
 }

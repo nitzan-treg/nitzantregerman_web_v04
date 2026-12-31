@@ -277,6 +277,22 @@ export default function NitzanShell({
 }: {
   children: React.ReactNode;
 }) {
+  // An iPhone in Low Power Mode refuses to autoplay, even silent videos, until
+  // the visitor taps. Buttons are skipped because they run their own playback.
+  useEffect(() => {
+    const retry = (event: TouchEvent) => {
+      if ((event.target as Element).closest("button, input, dialog")) return;
+      document.querySelectorAll<HTMLVideoElement>("video[autoplay], video[data-start-on-tap]").forEach((video) => {
+        const { top, bottom } = video.getBoundingClientRect();
+        if (video.paused && !video.ended && bottom > 0 && top < window.innerHeight) {
+          void video.play().catch(() => {});
+        }
+      });
+    };
+    document.addEventListener("touchend", retry);
+    return () => document.removeEventListener("touchend", retry);
+  }, []);
+
   return (
     <div className="bg-brand-bg text-brand-text min-h-screen">
       <NitzanNav />

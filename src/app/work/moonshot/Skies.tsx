@@ -113,12 +113,13 @@ function useSkyFrames(selected: number | null) {
     // While the strip boundaries animate, tick already draws the latest frame.
     const stop = trackFrames(element, () => { if (!raf) draw(); });
     function fallback() { failed = true; draw(); }
-    element.addEventListener("error", fallback);
+    // A loading error is reported on the <source> inside the video.
+    element.addEventListener("error", fallback, true);
     draw();
     return () => {
       photo.onload = null;
       photo.onerror = null;
-      element.removeEventListener("error", fallback);
+      element.removeEventListener("error", fallback, true);
       cancelAnimationFrame(raf);
       stop();
     };
@@ -170,7 +171,9 @@ export default function Skies() {
   return (
     <figure className="cut-sky">
       <div className="ms-loop" onPointerLeave={e => { if (e.pointerType === "mouse") reset(); }}>
-        <video ref={video} muted loop playsInline aria-hidden="true" preload="none" src={src} />
+        <video ref={video} muted loop playsInline aria-hidden="true" preload="none">
+          {src && <source src={src} type="video/mp4" />}
+        </video>
         <canvas ref={canvas} width={1280} height={720} role="img"
           aria-label="The same view along the launch site, from the first Blender animation to the final sunset"
           onPointerDown={e => {

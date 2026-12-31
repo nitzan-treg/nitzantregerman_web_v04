@@ -52,11 +52,13 @@ export default function Turn({ children }: { children: ReactNode }) {
         <div className={styles.turn}>
           <Image src="/assets/tapuzina/clay.webp" alt="" {...size} unoptimized />
           <video
-            ref={video} muted loop playsInline preload="none" {...size} src="/assets/videos/tapuzina-clay.mp4"
+            ref={video} muted loop playsInline preload="none" {...size}
             aria-label="The turn from the ad in gray clay. A bottle spins into a can, and two more cans slide out from behind it."
             onPlaying={event => { event.currentTarget.style.opacity = "1"; }}
             onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
-          />
+          >
+            <source src="/assets/videos/tapuzina-clay.mp4" type="video/mp4" />
+          </video>
         </div>
       </div>
       <button

@@ -28,7 +28,6 @@ function NitzanProjectCard({ project }: { project: NitzanProject }) {
           <ThumbnailLoop src={project.fullFramePreview} poster={project.thumbnail} />
         ) : project.thumbnailVideo ? (
           <video
-            src={project.thumbnailVideo}
             poster={project.thumbnail}
             autoPlay
             muted
@@ -36,7 +35,9 @@ function NitzanProjectCard({ project }: { project: NitzanProject }) {
             playsInline
             preload="metadata"
             className="absolute inset-0 h-full w-full object-cover scale-[1.15] transition-transform duration-500 ease-out group-hover:scale-[1.18]"
-          />
+          >
+            <source src={project.thumbnailVideo} type="video/mp4" />
+          </video>
         ) : (
           <Image
             src={project.thumbnail}
@@ -127,17 +128,57 @@ function NitzanProjectGrid({ projects }: { projects: NitzanProject[] }) {
 /*  Page                                                               */
 /* ------------------------------------------------------------------ */
 
+/* The picture appears only if the video can't play: an iPhone in Low Power Mode
+   refuses, and some networks block the host. Everyone else sees the video start
+   as usual. */
+function OpeningVideo({ src, still, loop, isText, className }: {
+  src: string; still: string; loop?: boolean; isText?: boolean; className: string;
+}) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const video = ref.current!;
+    const showStill = () => { video.poster = still; };
+    // A failed download is reported on the <source>, sometimes before this runs.
+    video.addEventListener("error", showStill, true);
+    const check = setTimeout(() => {
+      if (video.networkState === video.NETWORK_NO_SOURCE) showStill();
+    }, 1000);
+    if (video.paused && !video.ended) {
+      video.play().catch((error) => {
+        if (error.name === "AbortError") return;
+        showStill();
+        // iOS draws a play button on every autoplay video it holds back. On the
+        // intro it would cover the words. Safari only rechecks when "controls"
+        // changes, so switch it on and off. NitzanShell still starts it on a tap.
+        if (isText) {
+          video.autoplay = false;
+          video.controls = true;
+          video.controls = false;
+          video.dataset.startOnTap = "";
+        }
+      });
+    }
+    return () => {
+      video.removeEventListener("error", showStill, true);
+      clearTimeout(check);
+    };
+  }, [still, isText]);
+  return (
+    <video ref={ref} autoPlay muted loop={loop} playsInline className={className}>
+      <source src={src} type="video/mp4" />
+    </video>
+  );
+}
+
 export default function HomeClient() {
   return (
     <>
       {/* ── HERO VIDEO (showreel teaser) ──────────────────── */}
       <section className="relative h-[57.5vh] overflow-hidden bg-black">
-        <video
+        <OpeningVideo
           src={nitzanProfile.showreelTease}
-          autoPlay
-          muted
+          still="/assets/images/showreel-poster.jpg"
           loop
-          playsInline
           className="absolute inset-0 h-full w-full object-cover"
         />
       </section>
@@ -145,11 +186,10 @@ export default function HomeClient() {
       {/* ── TAGLINE VIDEO (animated text render) ──────────── */}
       <section className="flex min-h-[calc(100vh-57.5vh)] items-center bg-white px-6 md:px-10 lg:px-16">
         <div className="max-w-[1243px]">
-          <video
+          <OpeningVideo
             src={nitzanProfile.heroVideo}
-            autoPlay
-            muted
-            playsInline
+            still="/assets/images/hero-intro.webp"
+            isText
             className="w-full h-auto"
           />
         </div>

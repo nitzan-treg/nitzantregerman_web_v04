@@ -81,8 +81,9 @@ function StudyPreview({ study }: { study: (typeof filmRecordings)[number] }) {
   const { id, title } = study;
   return <figure className="mg-clip">
     <video ref={ref} aria-label={title} muted playsInline loop preload="none"
-      poster={media(study.poster + ".webp")} src={media("grid/" + id + ".mp4")}
-      onPlay={onPlay} onPause={onPause} />
+      poster={media(study.poster + ".webp")} onPlay={onPlay} onPause={onPause}>
+      <source src={media("grid/" + id + ".mp4")} type="video/mp4" />
+    </video>
     <button className="mg-enlarge" onClick={() => open(id)} aria-haspopup="dialog" aria-label={"Expand " + title}>
       <Icon name="expand" />
     </button>
@@ -136,7 +137,9 @@ function Screening({ id, select, close }: {
         <button aria-label="Close player" onClick={close}><Icon name="close" /></button>
       </div>
       <video key={id} ref={movie} poster={media((clip?.poster ?? "cone") + ".webp")}
-        controls playsInline loop={!!clip} muted={!!clip} aria-label={title} src={media(id + ".mp4")} />
+        controls playsInline loop={!!clip} muted={!!clip} aria-label={title}>
+        <source src={media(id + ".mp4")} type="video/mp4" />
+      </video>
       <div className="mg-player-row">
         {clip ? <>
           <button aria-label="Previous recording" onClick={() => select(recordings[(i + count - 1) % count].id)}><Icon name="back" /></button>

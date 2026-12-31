@@ -27,10 +27,13 @@ export default function ThumbnailLoop({ src, poster }: { src: string; poster: st
     observer.observe(video);
     reduced.addEventListener("change", update);
     document.addEventListener("visibilitychange", update);
+    // An iPhone in Low Power Mode only starts a video during a tap.
+    document.addEventListener("touchend", update);
     return () => {
       observer.disconnect();
       reduced.removeEventListener("change", update);
       document.removeEventListener("visibilitychange", update);
+      document.removeEventListener("touchend", update);
       video.pause();
     };
   }, [src]);
@@ -38,7 +41,6 @@ export default function ThumbnailLoop({ src, poster }: { src: string; poster: st
   return (
     <video
       ref={ref}
-      src={src}
       poster={poster}
       preload="none"
       muted
@@ -46,6 +48,8 @@ export default function ThumbnailLoop({ src, poster }: { src: string; poster: st
       loop
       aria-hidden="true"
       className="absolute inset-0 h-full w-full object-cover"
-    />
+    >
+      <source src={src} type="video/mp4" />
+    </video>
   );
 }

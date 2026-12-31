@@ -98,14 +98,15 @@ function InlineVideo({
         style={{ aspectRatio: aspect }}
       >
         <video
-          src={src}
           autoPlay
           muted
           loop
           playsInline
           preload="metadata"
           className="absolute inset-0 h-full w-full object-cover"
-        />
+        >
+          <source src={src} type="video/mp4" />
+        </video>
       </div>
     </FadeIn>
   );
@@ -372,12 +373,13 @@ export default function ProjectDetailClient({
                   style={{ aspectRatio: "16/9" }}
                 >
                   <video
-                    src={project.heroVideo}
                     controls
                     playsInline
                     preload="metadata"
                     className="absolute inset-0 h-full w-full object-contain bg-black"
-                  />
+                  >
+                    <source src={project.heroVideo} type="video/mp4" />
+                  </video>
                 </div>
               ) : hasSingleVimeo ? (
                 <VimeoEmbed id={project.vimeoId!} title={project.title} />
