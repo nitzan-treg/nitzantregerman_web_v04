@@ -11,14 +11,10 @@ function media(file: string) {
 
 // Each Film recording plays the two takes from one column back to back.
 const filmRecordings = [
-  { id: "blender-left", poster: "05", tool: "Blender", title: "Geometry Nodes and loose fragments",
-    text: "I used the node tree to control how the fragments turn. In the close-up, you can see the chocolate on the back of each chip as it drifts away." },
-  { id: "blender-right", poster: "06", tool: "Blender", title: "Opening and shading the cone",
-    text: "I adjusted how far the two sides opened, then checked how the light caught the ridges of the waffle as the pieces turned." },
-  { id: "houdini-left", poster: "02", tool: "Houdini", title: "Waffle pattern and fracture",
-    text: "I wrapped a diamond grid around the cone, then pulled the pieces apart to check how the cracks cut through the raised ridges." },
-  { id: "houdini-right", poster: "03", tool: "Houdini", title: "Shaping the tear",
-    text: "I scattered small grids across the cone to cut the waffle into pieces. The red and purple groups show which side of the tear each piece follows." },
+  { id: "blender-left", poster: "05", tool: "Blender", title: "Geometry Nodes and loose fragments" },
+  { id: "blender-right", poster: "06", tool: "Blender", title: "Opening and shading the cone" },
+  { id: "houdini-left", poster: "02", tool: "Houdini", title: "Waffle pattern and fracture" },
+  { id: "houdini-right", poster: "03", tool: "Houdini", title: "Shaping the tear" },
 ];
 
 export function Icon({ name }: { name: "play" | "pause" | "next" | "back" | "up" | "expand" | "close" | "drag" }) {
@@ -160,7 +156,6 @@ function Screening({ id, select, close }: {
           }}>{slow ? "Normal speed" : "Slow motion × 0.25"}</button>
         </>}
       </div>
-      {clip && <p className="mg-study-note">{clip.text}</p>}
     </div>
   </dialog>;
 }
